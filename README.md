@@ -10,7 +10,7 @@ activation, a cytokine or a clinical treatment. Everything here runs locally: af
 one-time download, your inputs and results stay on your Mac and no account, API key or
 cloud service is involved.
 
-![The CellGemma web app showing predicted gene expression changes for Panobinostat](docs/images/web-app.png)
+<p align="center"><img src="docs/images/web-app.png" width="760" alt="The CellGemma web app after a Research run: predicted gene expression changes for Panobinostat on an A549 cell, with a chart, readout genes and the gene table"></p>
 
 > **Research use only.** Predictions are hypotheses that need laboratory validation. They must
 > not be used for clinical diagnosis, patient care or medical decisions.
@@ -320,6 +320,7 @@ To remove everything, stop the app and delete this folder.
 | [docs/background.md](docs/background.md) | what CellGemma is, how it works, how good it is |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | common problems and fixes |
 | [docs/sources.md](docs/sources.md) | the papers, model card and benchmarks this is based on |
+| [docs/gallery.md](docs/gallery.md) | screenshots, diagrams and figures you can reuse in articles and talks |
 
 ## Credits and license
 

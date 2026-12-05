@@ -34,6 +34,10 @@ class MLXBackend:
             raise FileNotFoundError(
                 "No converted MLX model found. Run ./setup.sh from the repository root, "
                 "or set CELLGEMMA_MLX_MODEL to a converted model folder.")
+        import warnings
+
+        # In a notebook without ipywidgets, the progress-bar library warns on import. Harmless.
+        warnings.filterwarnings("ignore", message="IProgress not found")
         import mlx_lm
 
         self._mlx_lm = mlx_lm

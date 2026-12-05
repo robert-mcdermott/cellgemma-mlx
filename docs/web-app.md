@@ -4,7 +4,7 @@ Start the app with `./start.sh`. It opens at [http://127.0.0.1:18792](http://127
 an address that exists only on your Mac. The pill at the top right shows which model is
 loaded (for example `cellgemma-mlx-8bit`).
 
-![The Predict tab after a Research run of the reference example: three samples of 512 tokens](images/web-app.png)
+![The Predict tab after a Research run of the reference example: three samples of 1,024 tokens](images/web-app.png)
 
 - [Predict](#predict)
 - [Reading a prediction](#reading-a-prediction)
@@ -99,6 +99,8 @@ Three things to keep in mind:
 - **A gene no sample called gets only the baseline.** For a readout gene this is flagged as
   *baseline only*: the reported change is the shared mean shift and says nothing specific
   about your perturbation.
+
+![A MYC knockdown on a K562 cell in Research mode, with two readout genes](images/web-app-knockdown.png)
 
 **Download top genes (CSV)** saves the table. **Download JSON** saves everything: each
 sample's gene lists, seeds, finish reasons, the prompt digest and the provenance record
@@ -219,6 +221,8 @@ add the resulting JSON:
 ```
 
 Saved profiles appear in the control lists on the Predict and Screens tabs for their decoder.
+
+![The Control profiles tab with one saved profile and its gene coverage](images/web-app-control-profiles.png)
 
 ## Where results are kept
 
