@@ -265,12 +265,12 @@ and the app refuses requests that other web sites try to make through your brows
 
 ```
 setup.sh, start.sh, stop.sh, notebooks.sh   one-line commands for everyday use
-scripts/          the launcher behind them, the model downloader, a self-test
+scripts/          the launcher behind them, the model downloader, a self-test, the figure script
 src/cellgemma_kit the Python toolkit: prompts, preprocessing, decoder, screens, CLI
 service/          the web app (FastAPI) and its browser interface
 notebooks/        five Jupyter notebooks
 examples/         Python, R and shell examples, and screen CSV files
-docs/             guides and reference
+docs/             guides, reference and the image gallery
 tests/            automated tests
 models/           created by setup: the download and the MLX conversion (not in git)
 data/             created by the app: screens, control profiles, logs (not in git)
