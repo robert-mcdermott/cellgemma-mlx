@@ -1,2 +1,18 @@
-.venv
+# model weights (downloaded and converted by ./setup.sh)
+models/
+# the web app's jobs, control profiles and logs
+data/
+# outputs
+results/
+notebooks/results/
+*.sqlite3
+# python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+# macOS
 .DS_Store
+# local tooling
+.claude/
