@@ -34,6 +34,8 @@ the perturbation-specific change on top of it.
 
 ### Two stages
 
+![A perturbation and a control cell become a fixed prompt; the language model writes a ranked gene list; a decoder turns it into log-fold changes](images/how-it-works.png)
+
 ```mermaid
 flowchart LR
     A["Prompt<br/>1. fixed preamble<br/>2. perturbation<br/>3. Source: top 1,000 control genes<br/>4. Mean Global prediction: top 1,000 genes after mean shift"] --> B["Stage 1: CellGemma<br/>Gemma 4 E4B language model<br/>writes +GENE -GENE ... ranked"]
@@ -46,6 +48,11 @@ questions. Everything in this repository builds prompts through one tested funct
 (`cellgemma_kit.prompts`). Both bundled examples match the published token counts
 (4,128 and 4,484), and the toolkit's turn wrapper and the app's chat template produce identical
 token sequences. A matching count alone cannot establish equality with an external run.
+
+This is the reference example's real prompt and one real answer from the 8-bit MLX model, both
+shortened:
+
+![The prompt for Panobinostat on an A549 cell beside the model's answer, a ranked list of genes marked up or down](images/prompt-and-answer.png)
 
 ### Perturbation formats
 

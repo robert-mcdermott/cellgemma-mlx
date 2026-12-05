@@ -39,6 +39,8 @@ answers in two stages:
 2. A small dataset-specific **decoder** turns that list into a predicted expression value
    and log-fold change for about 20,000 genes.
 
+![How a prediction is made: a perturbation and a control cell become a fixed prompt, the CellGemma language model writes a ranked gene list, and a decoder turns it into log-fold changes](docs/images/how-it-works.png)
+
 That makes it a tool for *in silico* experiments: ranking a compound panel by predicted effect
 on a target gene, asking what a knockdown does in K562 or HepG2 cells, or comparing the
 predicted signatures of drugs with different mechanisms, before committing bench time.
@@ -148,6 +150,8 @@ genes scored across the whole screen. You can close the browser while it runs. I
 stopped part-way, the screen is marked *interrupted* and **Resume** continues from the last
 finished row. Example files are in [examples/screens](examples/screens).
 
+![The Screens tab while a six-row dose-response screen is running, with the rows finished so far](docs/images/web-app-screen-running.png)
+
 **Control profiles** builds a control profile from your own `.h5ad` file of raw counts, or
 accepts one you made with the command line.
 
@@ -178,6 +182,16 @@ it already holds in memory; otherwise the Python ones load the model themselves.
 | [03_virtual_drug_screen](notebooks/03_virtual_drug_screen.ipynb) | a resumable drug panel, readout genes, comparing mechanisms |
 | [04_bring_your_own_h5ad](notebooks/04_bring_your_own_h5ad.ipynb) | building a control profile from your own single-cell data |
 | [05_web_app_api](notebooks/05_web_app_api.ipynb) | driving the web app from code, including queued screens |
+
+![The quickstart notebook in JupyterLab, showing the code and the chart of top predicted genes for Panobinostat](docs/images/jupyter-notebook.png)
+
+The notebooks save their results, and `scripts/make_figures.py` turns those into figures like
+these two. First, the strongest predicted changes for a drug and for a knockdown (notebook 01).
+Then six drugs compared on their drug-specific change (notebook 03).
+
+![Top predicted gene expression changes for Panobinostat in A549 cells and for a MYC knockdown in K562 cells](docs/images/fig-top-genes.png)
+
+![Heat map of the 40 genes whose predicted drug-specific change differs most across six drugs in A549 cells](docs/images/fig-drug-screen-heatmap.png)
 
 **Python.**
 

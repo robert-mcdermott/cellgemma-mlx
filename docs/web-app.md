@@ -121,6 +121,8 @@ keeps working. **Open** shows the summary so far and download buttons for the re
 **Cancel** stops it, keeping finished rows. If the app is stopped or the Mac restarts, the
 screen is marked *interrupted* and **Resume** continues after the last finished row.
 
+![A finished screen opened on the Screens tab, with its result files and summary table](images/web-app-screen-results.png)
+
 A Mac that goes to sleep pauses the screen. For a long run, keep it plugged in and either
 turn off automatic sleep in System Settings or run this in a Terminal window for the
 duration (Control-C ends it):

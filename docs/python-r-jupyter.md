@@ -43,6 +43,8 @@ JupyterLab opens in your browser with the first notebook. The notebooks are save
 output, so you can read them on GitHub before running anything. They write results to
 `notebooks/results/`, which git ignores.
 
+![The quickstart notebook in JupyterLab](images/jupyter-notebook.png)
+
 | Notebook | Time on an M4 | What it shows |
 |---|---|---|
 | [01_quickstart](../notebooks/01_quickstart.ipynb) | about 4 min | a drug and a CRISPR knockdown, plots, saving results with provenance |
