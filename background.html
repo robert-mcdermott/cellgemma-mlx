@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CellGemma background · CellGemma MLX</title>
+<meta name="description" content="The CellGemma prompt, expression decoders, evaluation, limitations and glossary.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/background.html">
+<meta property="og:title" content="CellGemma background · CellGemma MLX">
+<meta property="og:description" content="The CellGemma prompt, expression decoders, evaluation, limitations and glossary.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/background.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" aria-current="page">Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" aria-current="page">Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Science</p>
+  <h1>CellGemma background</h1>
+  <details class="jump"><summary>On this page</summary><a href="#in-one-paragraph">In one paragraph</a><a href="#how-it-works">How it works</a><a href="#how-good-is-it">How good is it?</a><a href="#what-researchers-could-use-it-for">What researchers could use it for</a><a href="#important-limits">Important limits</a><a href="#running-it-on-a-mac">Running it on a Mac</a><a href="#data-and-governance">Data and governance</a><a href="#glossary">Glossary</a></details>
+  <article><p>What CellGemma is, how it works, how good it is and what its limits are, for researchers
+deciding whether and how to use it. Claims about the model come from Google&#39;s model card
+and technical report; the numbers are theirs unless noted. <a href="sources.html">Sources</a> lists
+everything this page draws on.</p>
+<h2 id="in-one-paragraph">In one paragraph<a class="anchor" href="#in-one-paragraph" aria-label="Link to In one paragraph">#</a></h2>
+<p>CellGemma (<code>google/cellgemma-e4b</code>) is an open-weights model from Google DeepMind, released
+1 December 2026 under Apache 2.0, that predicts how a human cell&#39;s gene expression changes after
+a perturbation: a small-molecule drug, a CRISPR knockdown or activation, a cytokine, or a clinical
+treatment. It is built on the Gemma 4 E4B language model, but it is <strong>not a chatbot</strong>. It reads a
+tightly formatted text prompt describing a control cell and a perturbation, and writes back a ranked
+list of genes that go up (<code>+GENE</code>) or down (<code>-GENE</code>). A tiny dataset-specific decoder then turns that
+list into a predicted expression value and log-fold change for about 20,000 genes. Its
+weights are about 15.5 GB at full precision and normally run on a GPU. This project runs a
+quantized copy on an Apple silicon Mac with MLX.</p>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to How it works">#</a></h2>
+<h3 id="cells-as-sentences">Cells as sentences<a class="anchor" href="#cells-as-sentences" aria-label="Link to Cells as sentences">#</a></h3>
+<p>A cell&#39;s expression profile is written as its genes ranked from most to least expressed (a &quot;cell
+sentence&quot;). Google added 19,881 human protein-coding gene symbols to the vocabulary, so <code>CD274</code> or
+<code>MYC</code> is a single token. That roughly halves sequence length and keeps gene identity intact.</p>
+<h3 id="predicting-the-residual">Predicting the residual<a class="anchor" href="#predicting-the-residual" aria-label="Link to Predicting the residual">#</a></h3>
+<p>CellGemma does not predict the whole response. Each dataset has a <strong>mean shift</strong>: the average
+change seen across all perturbations in that dataset. The prompt includes the control cell&#39;s genes
+after that mean shift (<code>Mean Global prediction:</code>), and the model predicts only the <strong>residual</strong>,
+the perturbation-specific change on top of it.</p>
+<h3 id="two-stages">Two stages<a class="anchor" href="#two-stages" aria-label="Link to Two stages">#</a></h3>
+<p><a data-zoom="A perturbation and a control cell become a fixed prompt; the language model writes a ranked gene list; a decoder turns it into log-fold changes" href="images/how-it-works.png"><img loading="lazy" width="2560" height="1120" src="images/how-it-works.png" alt="A perturbation and a control cell become a fixed prompt; the language model writes a ranked gene list; a decoder turns it into log-fold changes"></a></p>
+<p>The diagram above shows the two stages. Each dataset’s 12 KB expression decoder runs in milliseconds on the CPU.</p><p>The exact prompt is fixed. Google states that changing the preamble, labels or order degrades
+predictions, and the model does not accept a system prompt, a &quot;thinking&quot; mode, or free-form
+questions. Everything in this repository builds prompts through one tested function
+(<code>cellgemma_kit.prompts</code>). Both bundled examples match the published token counts
+(4,128 and 4,484), and the toolkit&#39;s turn wrapper and the app&#39;s chat template produce identical
+token sequences. A matching count alone cannot establish equality with an external run.</p>
+<p>This is the reference example&#39;s real prompt and one real answer from the 8-bit MLX model, both
+shortened:</p>
+<p><a data-zoom="The prompt for Panobinostat on an A549 cell beside the model's answer, a ranked list of genes marked up or down" href="images/prompt-and-answer.png"><img loading="lazy" width="2560" height="1440" src="images/prompt-and-answer.png" alt="The prompt for Panobinostat on an A549 cell beside the model's answer, a ranked list of genes marked up or down"></a></p>
+<h3 id="perturbation-formats">Perturbation formats<a class="anchor" href="#perturbation-formats" aria-label="Link to Perturbation formats">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Prompt text</th>
+<th>Decoders</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Small molecule</td>
+<td><code>Drug name:</code>, <code>Drug SMILES:</code>, <code>Concentration: 0.5 uM</code></td>
+<td>tahoe, sciplex, emeraldbay, l1000</td>
+</tr>
+<tr>
+<td>CRISPRi knockdown</td>
+<td><code>Gene knockdown:</code> + the gene&#39;s knowledge-graph sentence</td>
+<td>k562, hepg2, jurkat, rpe1, vcc</td>
+</tr>
+<tr>
+<td>CRISPRa activation</td>
+<td><code>Gene activation:</code> + knowledge-graph sentence (technical report, Table M.3)</td>
+<td>norman</td>
+</tr>
+<tr>
+<td>Cytokine</td>
+<td>the cytokine&#39;s gene symbol (e.g. <code>IFNG</code>) + its knowledge-graph sentence</td>
+<td>parse, dong</td>
+</tr>
+<tr>
+<td>Clinical treatment</td>
+<td>plain-text treatment name</td>
+<td>tisch</td>
+</tr>
+<tr>
+<td>Combination</td>
+<td>each perturbation written in full, one after another</td>
+<td>any</td>
+</tr>
+</tbody></table>
+</div><p>The knowledge-graph sentence (from <code>kg_sentences.json</code>) lists a gene&#39;s protein-interaction
+neighbors, for example <code>MYC functional MAX</code>, <code>MYC functional TP53</code>. SMILES strings should be in
+RDKit canonical form: RDKit-canonicalizing PubChem&#39;s Panobinostat structure gives exactly the
+model card&#39;s string, and the technical report&#39;s examples use the same form (<code>cellgemma smiles &lt;name&gt;</code>
+does the lookup).</p>
+<h3 id="the-13-decoders">The 13 decoders<a class="anchor" href="#the-13-decoders" aria-label="Link to The 13 decoders">#</a></h3>
+<p>Decoders encode each dataset&#39;s normalization and are not interchangeable across assay types.
+Two of them ship with 100 example control cells each, so you can run experiments before
+preparing your own data.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decoder</th>
+<th>Context</th>
+<th align="right">Library depth S</th>
+<th>Example cells</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>tahoe</td>
+<td>single-cell drug screen, ~50 cancer cell lines (Tahoe-100M)</td>
+<td align="right">1,543</td>
+<td>100 A549 cells</td>
+</tr>
+<tr>
+<td>emeraldbay</td>
+<td>single-cell cancer pharmacology</td>
+<td align="right">1,988</td>
+<td></td>
+</tr>
+<tr>
+<td>sciplex</td>
+<td>A549, K562, MCF7 drug screen (SciPlex 3)</td>
+<td align="right">1,063</td>
+<td></td>
+</tr>
+<tr>
+<td>l1000</td>
+<td><strong>bulk</strong> LINCS L1000 drug screen</td>
+<td align="right">-</td>
+<td></td>
+</tr>
+<tr>
+<td>k562, hepg2, jurkat, rpe1</td>
+<td>CRISPRi Perturb-seq (Nadig and Replogle)</td>
+<td align="right">12,142</td>
+<td>100 K562 cells (k562)</td>
+</tr>
+<tr>
+<td>norman</td>
+<td>K562 single and pairwise CRISPRa</td>
+<td align="right">12,441</td>
+<td></td>
+</tr>
+<tr>
+<td>vcc</td>
+<td>embryonic stem cell knockdowns (Virtual Cell Challenge)</td>
+<td align="right">52,343</td>
+<td></td>
+</tr>
+<tr>
+<td>parse</td>
+<td>PBMC cytokine screen, many donors (Parse 10M)</td>
+<td align="right">52,998</td>
+<td></td>
+</tr>
+<tr>
+<td>dong</td>
+<td>PBMC single and combined cytokines</td>
+<td align="right">2,856</td>
+<td></td>
+</tr>
+<tr>
+<td>tisch</td>
+<td>patient tumor microenvironment, clinical therapies (TISCH2)</td>
+<td align="right">pre-normalized</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Library depths come from Table M.4 of the technical report. The bundled cells agree: their counts
+sum to 1,543 and 12,142, which this repository&#39;s tests check.</p>
+<h2 id="how-good-is-it">How good is it?<a class="anchor" href="#how-good-is-it" aria-label="Link to How good is it?">#</a></h2>
+<p>Across 32 held-out test settings, CellGemma recovered 49% of the achievable biological signal on
+differential-expression correlation, versus 33% for a population-mean baseline and 31% for the best
+published broad-coverage model, and it beat the mean baseline in every setting (Google&#39;s numbers;
+no independent benchmarks yet). Selected results (Pearson delta, higher is better):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Dataset and split</th>
+<th align="right">CellGemma</th>
+<th align="right">Mean-shift baseline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tahoe drugs, unseen perturbation</td>
+<td align="right">0.56</td>
+<td align="right">0.26</td>
+</tr>
+<tr>
+<td>Tahoe drugs, unseen cell line</td>
+<td align="right">0.73</td>
+<td align="right">0.59</td>
+</tr>
+<tr>
+<td>Norman CRISPRa, both genes seen</td>
+<td align="right">0.74</td>
+<td align="right">0.53</td>
+</tr>
+<tr>
+<td>K562 knockdown, unseen perturbation</td>
+<td align="right">0.45</td>
+<td align="right">0.34</td>
+</tr>
+<tr>
+<td>TISCH clinical, cross-study</td>
+<td align="right">0.28</td>
+<td align="right">0.05</td>
+</tr>
+<tr>
+<td>Virtual Cell Challenge, unseen perturbation</td>
+<td align="right">0.16</td>
+<td align="right">0.11</td>
+</tr>
+</tbody></table>
+</div><p>The headline research use: with University of Pennsylvania collaborators, Google ran more than a
+million virtual experiments (about 20,000 gene knockdowns and 15,000 compounds, 10 repeats each, in
+three thyroid cancer lines) to find ways to raise GPNMB, a CAR T target, on tumor cells. Several
+prioritized drugs raised GPNMB in the lab, and pretreated tumor cells were then killed by GPNMB CAR
+T cells that could not clear them alone. It also shows the scale of the published work: <strong>batch
+screens of thousands to millions of predictions</strong> on GPU servers. A Mac is the place to explore,
+learn the model and run small screens, not to reproduce that scale.</p>
+<h2 id="what-researchers-could-use-it-for">What researchers could use it for<a class="anchor" href="#what-researchers-could-use-it-for" aria-label="Link to What researchers could use it for">#</a></h2>
+<ul>
+<li><strong>Drug prioritization</strong>: rank a compound library by predicted effect on a pathway or a target
+gene in a relevant cell line before committing bench time.</li>
+<li><strong>Antigen and checkpoint modulation</strong>: GPNMB-style screens for drugs or knockdowns that raise a CAR
+T or antibody target (<code>CD274</code>, <code>B2M</code>, HLA genes, tumor antigens) on cancer cells.</li>
+<li><strong>Target nomination</strong>: virtual genome-wide knockdown screens in K562, HepG2, Jurkat or RPE1 to find
+genes whose loss produces a desired signature.</li>
+<li><strong>Combination hypotheses</strong>: dual knockdowns and drug pairs where lab data are sparse.</li>
+<li><strong>Mechanism-of-action exploration</strong>: compare a new compound&#39;s predicted signature with known drugs.</li>
+<li><strong>Cytokine biology</strong>: predicted PBMC responses to cytokines and cytokine combinations.</li>
+</ul>
+<h2 id="important-limits">Important limits<a class="anchor" href="#important-limits" aria-label="Link to Important limits">#</a></h2>
+<ul>
+<li><strong>Research use only.</strong> Not for clinical diagnosis, patient care or medical decisions; every
+prediction is a hypothesis that needs laboratory validation.</li>
+<li><strong>Outputs vary run to run</strong> (sampling at temperature 0.7). Run replicates and look for consensus.</li>
+<li><strong>Inputs must be prepared exactly</strong>: pseudobulked raw counts, protein-coding genes, normalized to the
+decoder&#39;s library depth, log1p, uppercase HGNC symbols (<code>cellgemma preprocess</code> does this).</li>
+<li><strong>The decoder must match the assay.</strong> New assay types need a retrained decoder.</li>
+<li><strong>Mean shift versus residual</strong>: total predicted log-fold change includes a shift shared by every
+perturbation; compare perturbations on the residual.</li>
+</ul>
+<h2 id="running-it-on-a-mac">Running it on a Mac<a class="anchor" href="#running-it-on-a-mac" aria-label="Link to Running it on a Mac">#</a></h2>
+<p>Google publishes the weights in BF16 (16-bit) precision, about 15.5 GB. On Apple silicon,
+<a href="https://github.com/ml-explore/mlx">MLX</a> runs them on the Mac&#39;s GPU, and <code>mlx-lm</code> can store them
+with fewer bits per weight (<em>quantization</em>) so the model needs less memory and runs faster, at
+some cost in fidelity.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>MLX model</th>
+<th align="right">On disk</th>
+<th align="right">Memory in use</th>
+<th align="right">Speed (M5)</th>
+<th>Agreement with full precision on one public example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>8-bit</strong> (this project&#39;s default)</td>
+<td align="right">8.2 GB</td>
+<td align="right">8.3 to 8.5 GB</td>
+<td align="right">about 19 tokens/s</td>
+<td>the same 64 top genes in each direction, rank correlation 0.996 to 0.998</td>
+</tr>
+<tr>
+<td>4-bit (for 8 GB Macs)</td>
+<td align="right">4.4 GB</td>
+<td align="right">4.7 to 4.9 GB</td>
+<td align="right">about 32 tokens/s</td>
+<td>top up-regulated genes drift: 3 of the top 10 shared</td>
+</tr>
+<tr>
+<td>BF16 (not set up by this project)</td>
+<td align="right">15.5 GB</td>
+<td align="right">15 to 16 GB</td>
+<td align="right">about 10 tokens/s</td>
+<td>reference precision</td>
+</tr>
+</tbody></table>
+</div><p>These are community measurements on an M5 (<a href="sources.html">sources</a>, item 7), not Google&#39;s and not
+validated by Google. The comparison covers one public example and does not establish equivalence
+on other inputs. <a href="setup-guide.html#requirements-in-detail">setup-guide.md</a> has this project&#39;s own
+measurements on an M4.</p>
+<p>A full-length prediction is up to 8,192 generated tokens (about 4,096 genes) on top of a
+4,100 to 4,500-token prompt. 1,024 tokens (about the top 512 genes) is enough for most
+interactive questions. One thing to know if you ever run the model elsewhere: it must be BF16
+rather than FP16, because FP16 overflows and the model silently returns empty output.</p>
+<h2 id="data-and-governance">Data and governance<a class="anchor" href="#data-and-governance" aria-label="Link to Data and governance">#</a></h2>
+<ul>
+<li>The model is Apache 2.0: you may use, host, modify and fine-tune it without per-user fees.</li>
+<li>Google&#39;s model card restricts it to research use; it is not a clinical tool.</li>
+<li>Prompts contain expression profiles. With this project they are processed on your Mac and are not
+sent anywhere. Cell-line data are low risk; patient-derived profiles may be sensitive research
+data, so follow your institution&#39;s rules for where such data may be stored and processed, including
+on a laptop.</li>
+<li>Every result produced with this toolkit carries a provenance record (model revision, decoder, control
+cell, sampling settings, seed, backend, software versions). Keep it with anything you publish, and
+add the MLX precision you used.</li>
+</ul>
+<h2 id="glossary">Glossary<a class="anchor" href="#glossary" aria-label="Link to Glossary">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Perturbation</td>
+<td>what is done to the cell: a drug, knockdown, activation, cytokine or treatment</td>
+</tr>
+<tr>
+<td>Control cell / profile</td>
+<td>the unperturbed starting state, as log1p-normalized expression</td>
+</tr>
+<tr>
+<td>Pseudobulk</td>
+<td>summing counts from several cells to reduce noise</td>
+</tr>
+<tr>
+<td>Decoder</td>
+<td>small per-dataset network that turns ranked genes into numbers</td>
+</tr>
+<tr>
+<td>Mean shift</td>
+<td>average change across a dataset&#39;s perturbations; shared by all of them</td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>perturbation-specific change beyond the mean shift</td>
+</tr>
+<tr>
+<td>LFC</td>
+<td>log-fold change (here, natural-log scale, predicted minus control)</td>
+</tr>
+<tr>
+<td>SMILES</td>
+<td>text encoding of a chemical structure</td>
+</tr>
+<tr>
+<td>Replicate</td>
+<td>an independent sample from the model for the same prompt</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>the unit the model reads and writes; about 2 per predicted gene (<code>+</code> and the gene)</td>
+</tr>
+</tbody></table>
+</div><p>Sources: <a href="sources.html">sources.md</a>.</p>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/background.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="tutorial.html"><span class="label">Previous</span>Your first prediction</a><a href="sources.html"><span class="label">Next</span>Sources</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#in-one-paragraph">In one paragraph</a><a href="#how-it-works">How it works</a><a href="#how-good-is-it">How good is it?</a><a href="#what-researchers-could-use-it-for">What researchers could use it for</a><a href="#important-limits">Important limits</a><a href="#running-it-on-a-mac">Running it on a Mac</a><a href="#data-and-governance">Data and governance</a><a href="#glossary">Glossary</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first prediction · CellGemma MLX</title>
+<meta name="description" content="Run the bundled A549 example and interpret predictions for HSP90AA1 and MDM2.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/tutorial.html">
+<meta property="og:title" content="Your first prediction · CellGemma MLX">
+<meta property="og:description" content="Run the bundled A549 example and interpret predictions for HSP90AA1 and MDM2.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/tutorial.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" >Documentation</a><a href="tutorial.html" aria-current="true">Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" aria-current="page">Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" aria-current="page">Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Start here</p>
+  <h1>Your first prediction</h1>
+  <details class="jump"><summary>On this page</summary><a href="#1-install-and-launch">1. Install and launch</a><a href="#2-check-the-inputs">2. Check the inputs</a><a href="#3-run-and-repeat">3. Run and repeat</a><a href="#4-read-the-result">4. Read the result</a><a href="#5-save-the-run">5. Save the run</a><a href="#where-to-go-next">Where to go next</a></details>
+  <article><p>What changes does CellGemma predict when an A549 cell is exposed to Panobinostat? Use the bundled example to run a prediction, inspect two genes and save the evidence behind the result. You don’t need to supply any data or write code.</p>
+<blockquote>
+<p>This guide is a public website. You’ll run the model in a separate web app on your Mac. Predictions are research hypotheses that need experimental validation.</p>
+</blockquote>
+<h2 id="1-install-and-launch">1. Install and launch<a class="anchor" href="#1-install-and-launch" aria-label="Link to 1. Install and launch">#</a></h2>
+<p>You’ll need an Apple silicon Mac with macOS 14 or newer. Allow 27 GB of free space for the recommended 8-bit model on a Mac with at least 16 GB of memory. An 8 GB Mac uses the 4-bit model for exploration. See the <a href="setup-guide.html">setup guide</a> for the tradeoffs and a detailed walkthrough.</p>
+<p>Open Terminal and run these commands one at a time. Setup checks your Mac and asks before downloading the model and converting it to MLX. If you’ve already installed the project, open its folder in Terminal and run just <code>./start.sh</code>.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>git <span class="hljs-built_in">clone</span> https://github.com/robert-mcdermott/cellgemma-mlx.git
+<span class="hljs-built_in">cd</span> cellgemma-mlx
+./setup.sh
+./start.sh</code></pre></div>
+<p>Your browser should open the <a href="http://127.0.0.1:18792">local app</a>. If the page doesn’t open, see <a href="troubleshooting.html#starting-and-stopping">Starting and stopping</a>.</p>
+<h2 id="2-check-the-inputs">2. Check the inputs<a class="anchor" href="#2-check-the-inputs" aria-label="Link to 2. Check the inputs">#</a></h2>
+<p>On <strong>Predict</strong>, keep the prefilled small-molecule example. Check for Panobinostat at <strong>0.5 µM</strong>, the <strong>tahoe</strong> decoder and an <strong>A549</strong> control. The control is the starting expression profile. The decoder determines the gene set and normalization for this dataset.</p>
+<p>Select <strong>Preview prompt</strong>. Locate the drug description, the control’s ranked genes under <code>Source</code> and the ranking after the dataset’s average shift under <code>Mean Global prediction</code>. The model uses this fixed layout. It returns signed gene symbols, which the decoder converts into numerical changes.</p>
+<p><a data-zoom="The reference prompt and the ranked gene list returned by the model, both shortened" href="images/prompt-and-answer.png"><img loading="lazy" width="2560" height="1440" src="images/prompt-and-answer.png" alt="The reference prompt and the ranked gene list returned by the model, both shortened"></a></p>
+<h2 id="3-run-and-repeat">3. Run and repeat<a class="anchor" href="#3-run-and-repeat" aria-label="Link to 3. Run and repeat">#</a></h2>
+<p>Select <strong>Run prediction</strong> in <strong>Quick</strong> mode first. Keep the tab open. One short sample is enough to check that the app works. It can’t tell you how much the results vary across samples.</p>
+<p>Then select <strong>Research</strong>. Use <strong>3 samples</strong>, <strong>1,024 tokens per sample</strong> and <strong>base seed 42</strong>. Enter <code>HSP90AA1 MDM2</code> in <strong>Readout genes</strong> and run the prediction again. This takes several minutes. Readout genes are reported even when they don’t appear in a sample’s ranked list.</p>
+<p><a data-zoom="The Predict tab with the reference inputs and results from three samples" href="images/web-app.png"><img loading="lazy" width="2880" height="3460" src="images/web-app.png" alt="The Predict tab with the reference inputs and results from three samples"></a></p>
+<h2 id="4-read-the-result">4. Read the result<a class="anchor" href="#4-read-the-result" aria-label="Link to 4. Read the result">#</a></h2>
+<p>In the example below, the 8-bit model called <strong>HSP90AA1 up</strong> and <strong>MDM2 down</strong> in all three samples. Your results can differ. Select the image to inspect the readout values.</p>
+<p><a data-zoom="Reference results showing the top genes, sample overlap and readouts for HSP90AA1 and MDM2" href="images/web-app-results.png"><img loading="lazy" width="1584" height="2456" src="images/web-app-results.png" alt="Reference results showing the top genes, sample overlap and readouts for HSP90AA1 and MDM2"></a></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Readout</th>
+<th align="right">Mean LFC</th>
+<th align="right">Mean residual</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HSP90AA1</td>
+<td align="right">+0.3336</td>
+<td align="right">+0.2521</td>
+</tr>
+<tr>
+<td>MDM2</td>
+<td align="right">−0.3365</td>
+<td align="right">−0.3544</td>
+</tr>
+</tbody></table>
+</div><p><strong>Mean LFC</strong> is the predicted natural-log fold change from the control, including the dataset’s average shift. <strong>Mean residual</strong> isolates the change beyond that shift. Use the residual when comparing perturbations.</p>
+<p>Check three things before interpreting a result.</p>
+<ul>
+<li><strong>Baseline only</strong> means no sample called the gene. Its change reflects the shared shift alone.</li>
+<li><strong>SD</strong> describes variation across model samples. Agreement between samples doesn’t establish biological accuracy.</li>
+<li><strong>Token limit</strong> means the list may be incomplete. All three samples in this example reached the limit. A longer sample can include genes further down the ranking.</li>
+</ul>
+<p>See <a href="web-app.html#reading-a-prediction">Reading a prediction</a> for the other columns and <a href="background.html#important-limits">Important limits</a> for the model’s scope.</p>
+<h2 id="5-save-the-run">5. Save the run<a class="anchor" href="#5-save-the-run" aria-label="Link to 5. Save the run">#</a></h2>
+<p>The Predict tab doesn’t store predictions. Select <strong>Download top genes (CSV)</strong> for the table and <strong>Download JSON</strong> for the samples, seeds, model revision, decoder and other run details. In Research mode the JSON also includes the predicted changes for the decoder’s full gene set.</p>
+<p>When you’re done, release the model’s memory from Terminal.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./stop.sh</code></pre></div>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" aria-label="Link to Where to go next">#</a></h2>
+<ul>
+<li><a href="python-r-jupyter.html#jupyter-notebooks">Run the quickstart notebook</a> to explore the predictions in Python.</li>
+<li><a href="web-app.html#screens">Compare a panel of perturbations</a> using a queued screen.</li>
+<li><a href="web-app.html#control-profiles">Prepare your own control profile</a> from raw counts in an AnnData file.</li>
+</ul>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/gh-pages/tutorial.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="setup-guide.html"><span class="label">Previous</span>Setup guide</a><a href="background.html"><span class="label">Next</span>Model &amp; methods</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#1-install-and-launch">1. Install and launch</a><a href="#2-check-the-inputs">2. Check the inputs</a><a href="#3-run-and-repeat">3. Run and repeat</a><a href="#4-read-the-result">4. Read the result</a><a href="#5-save-the-run">5. Save the run</a><a href="#where-to-go-next">Where to go next</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

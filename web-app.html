@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Using the web app · CellGemma MLX</title>
+<meta name="description" content="Run predictions and screens, import control profiles and interpret the scores.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/web-app.html">
+<meta property="og:title" content="Using the web app · CellGemma MLX">
+<meta property="og:description" content="Run predictions and screens, import control profiles and interpret the scores.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/web-app.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" aria-current="page">Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" aria-current="page">Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Workflows</p>
+  <h1>Using the web app</h1>
+  <details class="jump"><summary>On this page</summary><a href="#predict">Predict</a><a href="#reading-a-prediction">Reading a prediction</a><a href="#screens">Screens</a><a href="#screen-scores">Screen scores</a><a href="#control-profiles">Control profiles</a><a href="#where-results-are-kept">Where results are kept</a><a href="#good-practice">Good practice</a></details>
+  <article><p>Start the app with <code>./start.sh</code>. It opens at <a href="http://127.0.0.1:18792">http://127.0.0.1:18792</a>,
+an address that exists only on your Mac. The pill at the top right shows which model is
+loaded (for example <code>cellgemma-mlx-8bit</code>).</p>
+<p><a data-zoom="The Predict tab after a Research run of the reference example: three samples of 1,024 tokens" href="images/web-app.png"><img loading="lazy" width="2880" height="3460" src="images/web-app.png" alt="The Predict tab after a Research run of the reference example: three samples of 1,024 tokens"></a></p>
+<h2 id="predict">Predict<a class="anchor" href="#predict" aria-label="Link to Predict">#</a></h2>
+<p>One perturbation on one control cell.</p>
+<h3 id="perturbation">Perturbation<a class="anchor" href="#perturbation" aria-label="Link to Perturbation">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What to enter</th>
+<th>Decoders it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Small molecule</td>
+<td>drug name, SMILES, concentration and unit</td>
+<td><code>tahoe</code>, <code>sciplex</code>, <code>emeraldbay</code>, <code>l1000</code></td>
+</tr>
+<tr>
+<td>CRISPRi gene knockdown</td>
+<td>one gene symbol, or several joined with <code>+</code></td>
+<td><code>k562</code>, <code>hepg2</code>, <code>jurkat</code>, <code>rpe1</code>, <code>vcc</code></td>
+</tr>
+<tr>
+<td>CRISPRa gene activation</td>
+<td>gene symbol(s)</td>
+<td><code>norman</code></td>
+</tr>
+<tr>
+<td>Cytokine</td>
+<td>the cytokine&#39;s gene symbol, for example <code>IFNG</code></td>
+<td><code>parse</code>, <code>dong</code></td>
+</tr>
+<tr>
+<td>Clinical treatment</td>
+<td>treatment name in plain text</td>
+<td><code>tisch</code></td>
+</tr>
+<tr>
+<td>Pre-formatted text (advanced)</td>
+<td>the perturbation part of the prompt, used as typed</td>
+<td>any</td>
+</tr>
+</tbody></table>
+</div><p>Choosing a type selects a matching decoder for you. Gene symbols are uppercase HGNC symbols
+of protein-coding genes.</p>
+<p><strong>SMILES.</strong> Use a verified structure in RDKit canonical form, which is the form the model
+was trained on. The command line can look one up in PubChem and canonicalize it. This sends
+the drug name to PubChem:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma smiles Panobinostat</code></pre></div>
+<h3 id="control-cells">Control cells<a class="anchor" href="#control-cells" aria-label="Link to Control cells">#</a></h3>
+<p>The <strong>decoder</strong> is the dataset context in which the prediction is made. It fixes the
+normalization and the gene list, and it must match your assay. The <strong>control profile</strong> is
+the unperturbed cell the perturbation is applied to.</p>
+<p>Two decoders ship with 100 example control cells each: <code>tahoe</code> (A549 lung cancer cells) and
+<code>k562</code> (K562 leukemia cells). For the other eleven decoders, add a profile of your own under
+<a href="#control-profiles">Control profiles</a> first.</p>
+<p><strong>Preview prompt</strong> shows the exact message the model will receive: a fixed preamble, the
+perturbation, the control cell&#39;s top 1,000 genes, and the same cell after the dataset&#39;s
+average shift. The model was trained on this format only, which is why there is no free-text
+box.</p>
+<h3 id="sampling">Sampling<a class="anchor" href="#sampling" aria-label="Link to Sampling">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run mode</th>
+<th>Model samples</th>
+<th>Tokens per sample</th>
+<th>Base seed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Quick</strong> (default)</td>
+<td>1</td>
+<td>256 by default, adjustable down to 16</td>
+<td>unset</td>
+</tr>
+<tr>
+<td><strong>Research</strong></td>
+<td>3 by default, 1 to 5</td>
+<td>1,024 by default, 16 to 8,192</td>
+<td>42 by default, editable</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Model samples</strong> are independent draws from the model for the same prompt. The model
+samples at temperature 0.7, so draws differ. Several samples let you see which genes recur.</li>
+<li><strong>Tokens per sample</strong> limits the length of the gene list. Each gene takes two tokens, so
+1,024 tokens is about the top 512 genes. Google&#39;s evaluation used 8,192.</li>
+<li><strong>Base seed</strong> makes a run repeatable on the same Mac and software. Samples use consecutive
+seeds: a base seed of 42 with three samples uses 42, 43 and 44.</li>
+<li><strong>Readout genes</strong> (optional) are genes you want reported whether or not they reach the top
+of the list.</li>
+</ul>
+<p>Samples run one after another. Keep the tab open until the prediction finishes. For anything
+long, use <a href="#screens">Screens</a>, which runs in the background.</p>
+<h2 id="reading-a-prediction">Reading a prediction<a class="anchor" href="#reading-a-prediction" aria-label="Link to Reading a prediction">#</a></h2>
+<p>The summary boxes show the number of samples, the average number of genes each sample
+called, the overlap between samples (Jaccard index of their top 50 genes) and the time
+taken. If a sample reached the token limit, the model had more genes to list; raise the
+limit if the genes you care about might be further down.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direction</td>
+<td>predicted up (<code>+</code>) or down (<code>−</code>)</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>fraction of samples that called the gene in this direction. 1.00 means every sample did.</td>
+</tr>
+<tr>
+<td>Mean rank</td>
+<td>average position in the model&#39;s ranked list when called. 0 is the strongest.</td>
+</tr>
+<tr>
+<td>Mean LFC</td>
+<td>predicted log-fold change against the control (natural log), averaged over samples. Includes the dataset&#39;s mean shift.</td>
+</tr>
+<tr>
+<td>SD</td>
+<td>standard deviation of the LFC across samples. <em>Not estimated</em> with one sample.</td>
+</tr>
+<tr>
+<td>Mean residual</td>
+<td>the perturbation-specific change beyond the mean shift</td>
+</tr>
+</tbody></table>
+</div><p>Three things to keep in mind:</p>
+<ul>
+<li><strong>SD is variation between model samples.</strong> It is not biological variability and not a
+measure of accuracy.</li>
+<li><strong>Compare perturbations on the residual.</strong> Every perturbation in a dataset shares the same
+mean shift, so total LFC makes different perturbations look more alike than they are.</li>
+<li><strong>A gene no sample called gets only the baseline.</strong> For a readout gene this is flagged as
+<em>baseline only</em>: the reported change is the shared mean shift and says nothing specific
+about your perturbation.</li>
+</ul>
+<p><a data-zoom="A MYC knockdown on a K562 cell in Research mode, with two readout genes" href="images/web-app-knockdown.png"><img loading="lazy" width="2880" height="3460" src="images/web-app-knockdown.png" alt="A MYC knockdown on a K562 cell in Research mode, with two readout genes"></a></p>
+<p><strong>Download top genes (CSV)</strong> saves the table. <strong>Download JSON</strong> saves everything: each
+sample&#39;s gene lists, seeds, finish reasons, the prompt digest and the provenance record
+(model revision, decoder, control, sampling settings, software versions). In Research mode
+the JSON also contains the predicted change for every gene in the decoder. Keep the JSON
+with anything you intend to publish.</p>
+<h2 id="screens">Screens<a class="anchor" href="#screens" aria-label="Link to Screens">#</a></h2>
+<p>A screen runs many perturbations on one control profile as a queued job.</p>
+<ol>
+<li>Prepare a CSV file. <strong>Download an example CSV</strong> on the Screens tab gives you a starting
+point, and <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/screens">examples/screens</a> has three more.</li>
+<li>Choose the decoder and control profile, the number of replicates and the token limit.</li>
+<li>Optionally name <strong>readout genes</strong> to score across the screen, and a seed.</li>
+<li>Select <strong>Submit screen</strong>.</li>
+</ol>
+<p>The screen appears under <strong>Screens</strong> with a progress bar. You can close the browser; the app
+keeps working. <strong>Open</strong> shows the summary so far and download buttons for the result files.
+<strong>Cancel</strong> stops it, keeping finished rows. If the app is stopped or the Mac restarts, the
+screen is marked <em>interrupted</em> and <strong>Resume</strong> continues after the last finished row.</p>
+<p><a data-zoom="A finished screen opened on the Screens tab, with its result files and summary table" href="images/web-app-screen-results.png"><img loading="lazy" width="2880" height="2000" src="images/web-app-screen-results.png" alt="A finished screen opened on the Screens tab, with its result files and summary table"></a></p>
+<p>A Mac that goes to sleep pauses the screen. For a long run, keep it plugged in and either
+turn off automatic sleep in System Settings or run this in a Terminal window for the
+duration (Control-C ends it):</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>caffeinate -i</code></pre></div>
+<h3 id="csv-format">CSV format<a class="anchor" href="#csv-format" aria-label="Link to CSV format">#</a></h3>
+<p>Columns: <code>id, type, name, smiles, concentration, unit, genes, text</code>. Only the columns your
+perturbation type needs have to be present, and extra columns are ignored.</p>
+<div class="code-block"><div>csv</div><pre tabindex="0"><code>id,type,name,smiles,concentration,unit,genes
+panobinostat_0.5uM,drug,Panobinostat,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,0.5,uM,
+myc_kd,knockdown,,,,,MYC
+myc_max_kd,knockdown,,,,,MYC+MAX</code></pre></div>
+<ul>
+<li><code>type</code> is <code>drug</code>, <code>knockdown</code>, <code>activation</code>, <code>cytokine</code>, <code>clinical</code> or <code>raw</code>.</li>
+<li><code>id</code> is optional but must be unique. Set it when the same drug appears at several doses.</li>
+<li>Combinations: join genes with <code>+</code>. For drug combinations, separate the names, SMILES and
+concentrations with <code>;</code>.</li>
+<li>All rows of one screen use the same decoder and control, so do not mix drugs and
+knockdowns in a screen you intend to interpret.</li>
+</ul>
+<h3 id="how-long-a-screen-takes">How long a screen takes<a class="anchor" href="#how-long-a-screen-takes" aria-label="Link to How long a screen takes">#</a></h3>
+<p>Roughly <em>rows × replicates × time per sample</em>. On the M4 used for testing, a 512-token sample
+takes about 40 seconds, so the four-row example with three replicates takes about eight
+minutes. <a href="setup-guide.html#speed">Requirements in detail</a> has the measured numbers.</p>
+<h3 id="result-files">Result files<a class="anchor" href="#result-files" aria-label="Link to Result files">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>summary.csv</code></td>
+<td>one row per perturbation, with the readout scores</td>
+</tr>
+<tr>
+<td><code>replicates.jsonl</code></td>
+<td>every sample&#39;s raw output, parsed genes, prompt digest, finish reason and seed</td>
+</tr>
+<tr>
+<td><code>vectors.zip</code></td>
+<td>predicted LFC, SD and residual for every gene and perturbation, as NumPy <code>.npz</code> files</td>
+</tr>
+<tr>
+<td><code>provenance.json</code></td>
+<td>model revision, decoder, control, sampling, software versions</td>
+</tr>
+<tr>
+<td><code>request.json</code></td>
+<td>what you submitted</td>
+</tr>
+</tbody></table>
+</div><h2 id="screen-scores">Screen scores<a class="anchor" href="#screen-scores" aria-label="Link to Screen scores">#</a></h2>
+<p>For each readout gene the summary has these columns:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GENE_mean_lfc</code>, <code>GENE_sd_lfc</code></td>
+<td>mean and SD of the predicted LFC across samples</td>
+</tr>
+<tr>
+<td><code>GENE_mean_residual</code></td>
+<td>the perturbation-specific part</td>
+</tr>
+<tr>
+<td><code>GENE_frac_up</code>, <code>GENE_frac_down</code></td>
+<td>fraction of samples that called the gene up or down</td>
+</tr>
+<tr>
+<td><code>GENE_baseline_only</code></td>
+<td>true when no sample called the gene</td>
+</tr>
+<tr>
+<td><code>GENE_t</code></td>
+<td>mean LFC divided by <code>max(SD / sqrt(samples), 0.001)</code>, the replicate-consistency statistic from the CellGemma report</td>
+</tr>
+<tr>
+<td><code>GENE_reference_z</code></td>
+<td><code>t</code> standardized across all rows of the screen</td>
+</tr>
+<tr>
+<td><code>GENE_z</code></td>
+<td>the same, but blank for baseline-only rows. <strong>Rank by this one.</strong></td>
+</tr>
+</tbody></table>
+</div><p>Rows are sorted by <code>GENE_z</code> for the first readout gene, with unranked rows last.</p>
+<p>These are consistency scores. They say how reliably the model&#39;s samples agree relative to
+the other rows of the same screen, and they carry no statistical significance. A
+baseline-only row can still have a large <code>t</code>, because every sample received the same shared
+shift; that is why such rows are left out of the ranking. With one replicate, SD, <code>t</code> and
+both z-scores are blank, so use at least two, and preferably three or more.</p>
+<h2 id="control-profiles">Control profiles<a class="anchor" href="#control-profiles" aria-label="Link to Control profiles">#</a></h2>
+<p>A control profile is the unperturbed expression profile of your cells, prepared the way the
+model&#39;s training data was.</p>
+<p><strong>From an <code>.h5ad</code> file.</strong> Choose a file containing <strong>raw counts</strong> and tell the app which
+cells are controls:</p>
+<ul>
+<li><em>Decoder</em>: the one that matches your assay.</li>
+<li><em>Control column</em> and <em>Control value(s)</em>: the <code>obs</code> column and the value(s) that mark
+unperturbed cells, for example <code>treatment</code> and <code>DMSO</code>. Leave both empty to use all cells.</li>
+<li><em>Counts layer</em>: the layer holding raw counts, if they are not in <code>X</code>.</li>
+<li><em>Gene symbol column</em>: the <code>var</code> column with HGNC symbols, if the variable names are
+Ensembl IDs.</li>
+<li><em>Mode</em>: one pooled profile, or several smaller pseudobulks that you can use as replicate
+controls.</li>
+</ul>
+<p>The file is read on your Mac. The app&#39;s temporary copy is deleted as soon as the profile is
+built, and only the small profile is kept. After building, check the <strong>Gene coverage</strong>
+column: it should be high (above about 70%). Low coverage usually means the gene names were
+not HGNC symbols.</p>
+<p><strong>From a JSON file.</strong> For large files it is quicker to build the profile in a terminal and
+add the resulting JSON:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma preprocess --h5ad my_experiment.h5ad --decoder tahoe \
+  --control-key treatment --control-value DMSO --layer counts --out my_control.json</code></pre></div>
+<p>Saved profiles appear in the control lists on the Predict and Screens tabs for their decoder.</p>
+<p><a data-zoom="The Control profiles tab with one saved profile and its gene coverage" href="images/web-app-control-profiles.png"><img loading="lazy" width="2880" height="2000" src="images/web-app-control-profiles.png" alt="The Control profiles tab with one saved profile and its gene coverage"></a></p>
+<h2 id="where-results-are-kept">Where results are kept<a class="anchor" href="#where-results-are-kept" aria-label="Link to Where results are kept">#</a></h2>
+<p>Screens and control profiles are stored in the <code>data</code> folder inside this project and are
+still there the next time you start the app. Predictions on the <strong>Predict</strong> tab are not
+stored: download the CSV or JSON for any you want to keep. The app&#39;s log is
+<code>data/logs/app.log</code>.</p>
+<h2 id="good-practice">Good practice<a class="anchor" href="#good-practice" aria-label="Link to Good practice">#</a></h2>
+<ul>
+<li>Run at least three samples and look at genes that recur.</li>
+<li>Choose the decoder that matches your assay and cell context.</li>
+<li>Compare perturbations on the residual, not the total LFC.</li>
+<li>Keep the provenance JSON, and note whether you used the 8-bit or 4-bit model.</li>
+<li>Treat every prediction as a hypothesis to test at the bench. The app is for research use
+only.</li>
+</ul>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/web-app.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="sources.html"><span class="label">Previous</span>Sources</a><a href="python-r-jupyter.html"><span class="label">Next</span>Python, Jupyter, R &amp; CLI</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#predict">Predict</a><a href="#reading-a-prediction">Reading a prediction</a><a href="#screens">Screens</a><a href="#screen-scores">Screen scores</a><a href="#control-profiles">Control profiles</a><a href="#where-results-are-kept">Where results are kept</a><a href="#good-practice">Good practice</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

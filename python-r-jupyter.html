@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python, Jupyter, R and the command line · CellGemma MLX</title>
+<meta name="description" content="Use the Python toolkit, five notebooks, the R client and command-line examples.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/python-r-jupyter.html">
+<meta property="og:title" content="Python, Jupyter, R and the command line · CellGemma MLX">
+<meta property="og:description" content="Use the Python toolkit, five notebooks, the R client and command-line examples.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/python-r-jupyter.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" aria-current="page">Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" aria-current="page">Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Workflows</p>
+  <h1>Python, Jupyter, R and the command line</h1>
+  <details class="jump"><summary>On this page</summary><a href="#where-the-model-runs">Where the model runs</a><a href="#jupyter-notebooks">Jupyter notebooks</a><a href="#python-toolkit">Python toolkit</a><a href="#command-line">Command line</a><a href="#r">R</a><a href="#the-http-api-from-any-language">The HTTP API from any language</a><a href="#settings">Settings</a></details>
+  <article><p>Everything the web app does is available from code. There are two ways in:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Use it from</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>The toolkit</strong>, <code>cellgemma_kit</code></td>
+<td>Python scripts, Jupyter, the <code>cellgemma</code> command</td>
+<td>this project&#39;s environment (<code>.venv</code>)</td>
+</tr>
+<tr>
+<td><strong>The web app&#39;s HTTP API</strong></td>
+<td>R, curl, any language, any Python environment</td>
+<td>the app running (<code>./start.sh</code>)</td>
+</tr>
+</tbody></table>
+</div><h2 id="where-the-model-runs">Where the model runs<a class="anchor" href="#where-the-model-runs" aria-label="Link to Where the model runs">#</a></h2>
+<p>The model takes about 8.5 GB of memory (8-bit). To avoid loading it twice, the toolkit
+chooses a <em>backend</em>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>auto</code> (default)</td>
+<td>uses the web app&#39;s model if the app is running, otherwise loads the model into your Python process</td>
+</tr>
+<tr>
+<td><code>mlx-server</code></td>
+<td>always uses the running web app&#39;s model; fails with a clear message if the app is not running</td>
+</tr>
+<tr>
+<td><code>mlx</code></td>
+<td>always loads the model into your process. Stop the web app first unless you have memory to spare.</td>
+</tr>
+<tr>
+<td><code>mock</code></td>
+<td>returns fake gene lists, for trying code without a model. <strong>Not predictions.</strong> Results are labelled as mock.</td>
+</tr>
+</tbody></table>
+</div><p><code>backend.describe()</code> tells you which one you got, and the same information is saved in every
+result&#39;s provenance.</p>
+<p>In practice: if you are working in notebooks only, you do not need the web app at all. If
+you want both, start the app and let notebooks share its model.</p>
+<h2 id="jupyter-notebooks">Jupyter notebooks<a class="anchor" href="#jupyter-notebooks" aria-label="Link to Jupyter notebooks">#</a></h2>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./notebooks.sh</code></pre></div>
+<p>JupyterLab opens in your browser with the first notebook. The notebooks are saved with their
+output, so you can read them on GitHub before running anything. They write results to
+<code>notebooks/results/</code>, which git ignores.</p>
+<p><a data-zoom="The quickstart notebook in JupyterLab" href="images/jupyter-notebook.png"><img loading="lazy" width="2880" height="2000" src="images/jupyter-notebook.png" alt="The quickstart notebook in JupyterLab"></a></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>Time on an M4</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/01_quickstart.ipynb">01_quickstart</a></td>
+<td>about 4 min</td>
+<td>a drug and a CRISPR knockdown, plots, saving results with provenance</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/02_speed_and_memory.ipynb">02_speed_and_memory</a></td>
+<td>about 3 min</td>
+<td>tokens per second and peak memory on your Mac</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/03_virtual_drug_screen.ipynb">03_virtual_drug_screen</a></td>
+<td>about 12 min</td>
+<td>a resumable drug panel, readout genes, comparing mechanisms on the residual</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/04_bring_your_own_h5ad.ipynb">04_bring_your_own_h5ad</a></td>
+<td>about 2 min</td>
+<td>building and checking a control profile from single-cell data</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/05_web_app_api.ipynb">05_web_app_api</a></td>
+<td>about 7 min</td>
+<td>the HTTP API: predictions, control profiles, queued screens (needs <code>./start.sh</code>)</td>
+</tr>
+</tbody></table>
+</div><p>To try a notebook without waiting for the model, set <code>BACKEND = &quot;mock&quot;</code> in its first code
+cell. The output is then synthetic.</p>
+<p>To use the notebooks from VS Code or another editor, select the interpreter at
+<code>.venv/bin/python</code> in this folder.</p>
+<h2 id="python-toolkit">Python toolkit<a class="anchor" href="#python-toolkit" aria-label="Link to Python toolkit">#</a></h2>
+<p>Use this project&#39;s Python (<code>.venv/bin/python</code>), or activate the environment once per
+Terminal window with <code>source .venv/bin/activate</code>.</p>
+<div class="code-block"><div>python</div><pre tabindex="0"><code><span class="hljs-keyword">from</span> cellgemma_kit <span class="hljs-keyword">import</span> CellGemma, SamplingConfig, make_backend
+
+cg = CellGemma(make_backend(<span class="hljs-string">&quot;auto&quot;</span>))</code></pre></div>
+<h3 id="controls">Controls<a class="anchor" href="#controls" aria-label="Link to Controls">#</a></h3>
+<div class="code-block"><div>python</div><pre tabindex="0"><code>a549 = cg.control(<span class="hljs-string">&quot;tahoe&quot;</span>, <span class="hljs-number">0</span>)              <span class="hljs-comment"># bundled example cells: index 0 to 99</span>
+k562 = cg.control(<span class="hljs-string">&quot;k562&quot;</span>, <span class="hljs-number">0</span>)
+
+<span class="hljs-keyword">from</span> cellgemma_kit <span class="hljs-keyword">import</span> ControlProfile
+mine = ControlProfile.load(<span class="hljs-string">&quot;my_control.json&quot;</span>, cg.store)   <span class="hljs-comment"># from `cellgemma preprocess`</span></code></pre></div>
+<h3 id="perturbations">Perturbations<a class="anchor" href="#perturbations" aria-label="Link to Perturbations">#</a></h3>
+<div class="code-block"><div>python</div><pre tabindex="0"><code>drug  = cg.drug(<span class="hljs-string">&quot;Panobinostat&quot;</span>, <span class="hljs-string">&quot;Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1&quot;</span>, <span class="hljs-number">0.5</span>, unit=<span class="hljs-string">&quot;uM&quot;</span>)
+kd    = cg.knockdown(<span class="hljs-string">&quot;MYC&quot;</span>)                <span class="hljs-comment"># CRISPRi; several genes for a combination</span>
+kd2   = cg.knockdown(<span class="hljs-string">&quot;MYC&quot;</span>, <span class="hljs-string">&quot;MAX&quot;</span>)
+act   = cg.activation(<span class="hljs-string">&quot;BCL2L11&quot;</span>)           <span class="hljs-comment"># CRISPRa (norman decoder)</span>
+cyt   = cg.cytokine(<span class="hljs-string">&quot;IFNG&quot;</span>)                <span class="hljs-comment"># parse and dong decoders</span>
+clin  = cg.clinical(<span class="hljs-string">&quot;anti-PD-1&quot;</span>)           <span class="hljs-comment"># tisch decoder</span></code></pre></div>
+<p><code>cg.prompt(perturbation, control).prompt</code> returns the exact prompt without calling the model.</p>
+<h3 id="predicting">Predicting<a class="anchor" href="#predicting" aria-label="Link to Predicting">#</a></h3>
+<div class="code-block"><div>python</div><pre tabindex="0"><code>result = cg.predict(drug, a549, replicates=<span class="hljs-number">3</span>, max_new_tokens=<span class="hljs-number">1024</span>, seed=<span class="hljs-number">42</span>)
+
+result.to_dataframe(top=<span class="hljs-number">20</span>)        <span class="hljs-comment"># consensus table: direction, gene, frequency, mean_rank, mean_lfc, sd_lfc, mean_residual</span>
+result.readout(<span class="hljs-string">&quot;MDM2&quot;</span>)             <span class="hljs-comment"># one gene: mean LFC, SD, residual, how often it was called</span>
+result.replicate_overlap()         <span class="hljs-comment"># Jaccard overlap of the samples&#x27; top 50 genes</span>
+result.predictions[<span class="hljs-number">0</span>].up[:<span class="hljs-number">10</span>]      <span class="hljs-comment"># one sample&#x27;s ranked up-regulated genes</span>
+result.to_dict(include_vectors=<span class="hljs-literal">True</span>)   <span class="hljs-comment"># everything, with provenance, ready for json.dump</span></code></pre></div>
+<p>Sampling defaults are Google&#39;s evaluation settings: temperature 0.7, top-p 0.95, top-k 64.
+<code>max_new_tokens</code> defaults to 8,192 (full length) in <code>SamplingConfig</code>; pass 512 to 1,024 for
+interactive work.</p>
+<h3 id="screens">Screens<a class="anchor" href="#screens" aria-label="Link to Screens">#</a></h3>
+<div class="code-block"><div>python</div><pre tabindex="0"><code><span class="hljs-keyword">from</span> cellgemma_kit.screen <span class="hljs-keyword">import</span> load_vectors, read_perturbation_csv, run_screen
+
+perts = [cg.from_spec(row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> read_perturbation_csv(<span class="hljs-string">&quot;examples/screens/drug_screen_example.csv&quot;</span>)]
+summary_csv = run_screen(cg, perts, a549, <span class="hljs-string">&quot;results/my_screen&quot;</span>, replicates=<span class="hljs-number">3</span>,
+                         sampling=SamplingConfig(max_new_tokens=<span class="hljs-number">512</span>, seed=<span class="hljs-number">1</span>),
+                         readout_genes=[<span class="hljs-string">&quot;CD274&quot;</span>], chunk_size=<span class="hljs-number">1</span>)
+
+ids, genes, residual = load_vectors(<span class="hljs-string">&quot;results/my_screen&quot;</span>, field=<span class="hljs-string">&quot;mean_residual&quot;</span>)   <span class="hljs-comment"># perturbations x genes</span></code></pre></div>
+<p><code>run_screen</code> writes results as it goes. Calling it again with the same inputs and output
+folder skips what is already finished; it refuses to mix results if the inputs, control or
+settings changed. <a href="web-app.html#screen-scores">web-app.md</a> explains the score columns.</p>
+<h3 id="your-own-data">Your own data<a class="anchor" href="#your-own-data" aria-label="Link to Your own data">#</a></h3>
+<div class="code-block"><div>python</div><pre tabindex="0"><code><span class="hljs-keyword">from</span> cellgemma_kit.preprocess <span class="hljs-keyword">import</span> profiles_from_anndata
+
+profiles = profiles_from_anndata(<span class="hljs-string">&quot;my_experiment.h5ad&quot;</span>, <span class="hljs-string">&quot;tahoe&quot;</span>,
+                                 control_key=<span class="hljs-string">&quot;treatment&quot;</span>, control_values=[<span class="hljs-string">&quot;DMSO&quot;</span>], layer=<span class="hljs-string">&quot;counts&quot;</span>)
+control = profiles[<span class="hljs-number">0</span>]
+<span class="hljs-built_in">print</span>(control.metadata)            <span class="hljs-comment"># check decoder_gene_coverage before predicting</span>
+control.save(<span class="hljs-string">&quot;my_control.json&quot;</span>)</code></pre></div>
+<h3 id="example-scripts">Example scripts<a class="anchor" href="#example-scripts" aria-label="Link to Example scripts">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/python/01_first_prediction.py">01_first_prediction.py</a></td>
+<td>a drug and a knockdown with the toolkit, saved with provenance</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/python/02_drug_screen.py">02_drug_screen.py</a></td>
+<td>a resumable drug screen with readout scores</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/python/03_web_app_api.py">03_web_app_api.py</a></td>
+<td>the HTTP API with nothing but <code>httpx</code></td>
+</tr>
+</tbody></table>
+</div><div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python examples/python/01_first_prediction.py</code></pre></div>
+<h2 id="command-line">Command line<a class="anchor" href="#command-line" aria-label="Link to Command line">#</a></h2>
+<p>The <code>cellgemma</code> command is installed in the environment. Either call it as
+<code>.venv/bin/cellgemma</code>, or run <code>source .venv/bin/activate</code> first and use <code>cellgemma</code>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Needs the model</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cellgemma info</code></td>
+<td>list the 13 decoders (<code>--controls</code> adds the bundled cells)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>cellgemma kg MYC</code></td>
+<td>print a gene&#39;s knowledge-graph sentence</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>cellgemma prompt ...</code></td>
+<td>print the exact prompt for a perturbation</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>cellgemma smiles Panobinostat</code></td>
+<td>look up a verified SMILES in PubChem and canonicalize it</td>
+<td>no (uses the internet)</td>
+</tr>
+<tr>
+<td><code>cellgemma preprocess ...</code></td>
+<td>build control profile(s) from an <code>.h5ad</code> of raw counts</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>cellgemma predict ...</code></td>
+<td>predict one perturbation</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>cellgemma screen ...</code></td>
+<td>run a resumable screen from a CSV</td>
+<td>yes</td>
+</tr>
+</tbody></table>
+</div><div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma predict --drug Panobinostat --smiles <span class="hljs-string">&#x27;Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1&#x27;</span> --concentration 0.5 --replicates 3 --max-new-tokens 1024 --seed 42</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma predict --decoder k562 --knockdown MYC --replicates 3 --readout GYPB HBZ NPM1 --out myc.json</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma screen --perturbations examples/screens/drug_screen_example.csv --replicates 3 --max-new-tokens 512 --readout CD274 --out results/screen1</code></pre></div>
+<p>Add <code>--help</code> to any command for its options. <code>--backend mlx</code>, <code>mlx-server</code> or <code>mock</code>
+overrides the automatic choice. <a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/shell/cli_examples.sh">cli_examples.sh</a> runs a
+tour of these.</p>
+<h2 id="r">R<a class="anchor" href="#r" aria-label="Link to R">#</a></h2>
+<p>R talks to the web app, so start the app first (<code>./start.sh</code>).
+<a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/r/cellgemma_client.R">cellgemma_client.R</a> defines a few small functions on top of
+the <code>curl</code> and <code>jsonlite</code> packages and then uses them:</p>
+<div class="code-block"><div>r</div><pre tabindex="0"><code>source<span class="hljs-punctuation">(</span><span class="hljs-string">&quot;examples/r/cellgemma_client.R&quot;</span><span class="hljs-punctuation">)</span>   <span class="hljs-comment"># runs the demo; or copy the helper functions into your script</span>
+
+res <span class="hljs-operator">&lt;-</span> cg_predict<span class="hljs-punctuation">(</span><span class="hljs-built_in">list</span><span class="hljs-punctuation">(</span>type <span class="hljs-operator">=</span> <span class="hljs-string">&quot;knockdown&quot;</span><span class="hljs-punctuation">,</span> genes <span class="hljs-operator">=</span> <span class="hljs-built_in">list</span><span class="hljs-punctuation">(</span><span class="hljs-string">&quot;MYC&quot;</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> decoder <span class="hljs-operator">=</span> <span class="hljs-string">&quot;k562&quot;</span><span class="hljs-punctuation">,</span>
+                  replicates <span class="hljs-operator">=</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> seed <span class="hljs-operator">=</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span> readout <span class="hljs-operator">=</span> <span class="hljs-built_in">c</span><span class="hljs-punctuation">(</span><span class="hljs-string">&quot;GYPB&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;NPM1&quot;</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>
+head<span class="hljs-punctuation">(</span>res<span class="hljs-operator">$</span>top_genes<span class="hljs-punctuation">)</span>        <span class="hljs-comment"># a data frame: direction, gene, frequency, mean_rank, mean_lfc, sd_lfc, mean_residual</span>
+res<span class="hljs-operator">$</span>readouts<span class="hljs-operator">$</span>GYPB
+
+job_id <span class="hljs-operator">&lt;-</span> cg_submit_screen<span class="hljs-punctuation">(</span><span class="hljs-string">&quot;examples/screens/dose_response_example.csv&quot;</span><span class="hljs-punctuation">,</span> decoder <span class="hljs-operator">=</span> <span class="hljs-string">&quot;tahoe&quot;</span><span class="hljs-punctuation">,</span>
+                           replicates <span class="hljs-operator">=</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> readout <span class="hljs-operator">=</span> <span class="hljs-string">&quot;MDM2&quot;</span><span class="hljs-punctuation">)</span>
+cg_wait<span class="hljs-punctuation">(</span>job_id<span class="hljs-punctuation">)</span>
+screen <span class="hljs-operator">&lt;-</span> cg_summary<span class="hljs-punctuation">(</span>job_id<span class="hljs-punctuation">)</span>   <span class="hljs-comment"># the summary table as a data frame</span></code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>Rscript examples/r/cellgemma_client.R</code></pre></div>
+<p>If the packages are missing, install them in R with
+<code>install.packages(c(&quot;curl&quot;, &quot;jsonlite&quot;))</code>.</p>
+<p>To continue in Seurat or Bioconductor, <code>res$top_genes</code> is an ordinary data frame, and with
+<code>include_vectors = TRUE</code> in the request body the response carries <code>genes</code>, <code>mean_lfc</code> and
+<code>mean_residual</code> for every gene in the decoder.</p>
+<h2 id="the-http-api-from-any-language">The HTTP API from any language<a class="anchor" href="#the-http-api-from-any-language" aria-label="Link to The HTTP API from any language">#</a></h2>
+<p>With the app running, the API is at <code>http://127.0.0.1:18792</code>. No key is needed.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>curl -s http://127.0.0.1:18792/v1/predict -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> -d <span class="hljs-string">&#x27;{&quot;perturbation&quot;: {&quot;type&quot;: &quot;knockdown&quot;, &quot;genes&quot;: [&quot;MYC&quot;]}, &quot;control&quot;: {&quot;decoder&quot;: &quot;k562&quot;, &quot;bundled_cell&quot;: 0}, &quot;sampling&quot;: {&quot;replicates&quot;: 1, &quot;max_new_tokens&quot;: 256}, &quot;top&quot;: 10}&#x27;</span></code></pre></div>
+<p><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/shell/curl_examples.sh">curl_examples.sh</a> shows the other endpoints, and
+<a href="api-reference.html">api-reference.md</a> documents all of them. Interactive documentation is at
+<a href="http://127.0.0.1:18792/docs">http://127.0.0.1:18792/docs</a> while the app is running.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to Settings">#</a></h2>
+<p>Environment variables, all optional.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CELLGEMMA_MODEL_DIR</code></td>
+<td><code>models/cellgemma-e4b</code></td>
+<td>the download: helper files and full-precision weights</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_MLX_MODEL</code></td>
+<td><code>models/cellgemma-mlx-8bit</code> (or <code>-4bit</code>)</td>
+<td>the converted MLX model</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_DATA_DIR</code></td>
+<td><code>data</code></td>
+<td>the app&#39;s screens, control profiles and logs</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_BACKEND</code></td>
+<td><code>auto</code></td>
+<td>toolkit backend: <code>auto</code>, <code>mlx</code>, <code>mlx-server</code> or <code>mock</code></td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_SERVER_URL</code></td>
+<td><code>http://127.0.0.1:18790/v1</code></td>
+<td>the model server used by <code>mlx-server</code></td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_APP</code></td>
+<td><code>http://127.0.0.1:18792</code></td>
+<td>the web app address used by the example clients</td>
+</tr>
+</tbody></table>
+</div><p>Limits the app applies. To change one, set it in the Terminal window before <code>./start.sh</code>,
+for example <code>export CELLGEMMA_MAX_SYNC_REPLICATES=10</code>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th align="right">Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CELLGEMMA_MAX_SYNC_REPLICATES</code></td>
+<td align="right">5</td>
+<td>samples per prediction on the Predict tab and <code>POST /v1/predict</code></td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_MAX_SYNC_TOKENS</code></td>
+<td align="right">8192</td>
+<td>tokens per sample there</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_MAX_JOB_REPLICATES</code></td>
+<td align="right">20</td>
+<td>replicates per row in a screen</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_MAX_JOB_PERTURBATIONS</code></td>
+<td align="right">5000</td>
+<td>rows per screen</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_MAX_ACTIVE_JOBS</code></td>
+<td align="right">5</td>
+<td>screens queued or running at once</td>
+</tr>
+<tr>
+<td><code>CELLGEMMA_MAX_UPLOAD_MB</code></td>
+<td align="right">2048</td>
+<td>largest <code>.h5ad</code> the app accepts; 0 turns uploads off</td>
+</tr>
+</tbody></table>
+</div></article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/python-r-jupyter.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="web-app.html"><span class="label">Previous</span>Web app</a><a href="api-reference.html"><span class="label">Next</span>HTTP API</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#where-the-model-runs">Where the model runs</a><a href="#jupyter-notebooks">Jupyter notebooks</a><a href="#python-toolkit">Python toolkit</a><a href="#command-line">Command line</a><a href="#r">R</a><a href="#the-http-api-from-any-language">The HTTP API from any language</a><a href="#settings">Settings</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

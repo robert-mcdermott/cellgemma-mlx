@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CellGemma on Mac · CellGemma MLX</title>
+<meta name="description" content="What this independent MLX project provides, how the parts fit together and how to get started.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/guide.html">
+<meta property="og:title" content="CellGemma on Mac · CellGemma MLX">
+<meta property="og:description" content="What this independent MLX project provides, how the parts fit together and how to get started.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" aria-current="page">Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" aria-current="page">Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Start here</p>
+  <h1>CellGemma on Mac</h1>
+  <details class="jump"><summary>On this page</summary><a href="#what-cellgemma-is">What CellGemma is</a><a href="#what-you-need">What you need</a><a href="#quick-start">Quick start</a><a href="#using-the-web-app">Using the web app</a><a href="#python-jupyter-r-and-the-command-line">Python, Jupyter, R and the command line</a><a href="#your-own-data">Your own data</a><a href="#how-it-fits-together">How it fits together</a><a href="#everyday-commands">Everyday commands</a><a href="#limits-you-should-know">Limits you should know</a><a href="#more-documentation">More documentation</a><a href="#credits-and-license">Credits and license</a></details>
+  <article><p>Run Google DeepMind&#39;s <strong>CellGemma</strong> on your own Apple silicon Mac with
+<a href="https://github.com/ml-explore/mlx">MLX</a>: a web app, a Python toolkit, a command line,
+Jupyter notebooks and R examples, set up with one command.</p>
+<p>CellGemma (<a href="https://huggingface.co/google/cellgemma-e4b"><code>google/cellgemma-e4b</code></a>, Apache 2.0)
+predicts how a human cell&#39;s gene expression changes after a drug, a CRISPR knockdown or
+activation, a cytokine or a clinical treatment. Everything here runs locally: after the
+one-time download, your inputs and results stay on your Mac and no account, API key or
+cloud service is involved.</p>
+<p><a data-zoom="The CellGemma web app after a Research run: predicted gene expression changes for Panobinostat on an A549 cell, with a chart, readout genes and the gene table" href="images/web-app.png"><img loading="lazy" width="2880" height="3460" src="images/web-app.png" alt="The CellGemma web app after a Research run: predicted gene expression changes for Panobinostat on an A549 cell, with a chart, readout genes and the gene table"></a></p>
+<blockquote>
+<p><strong>Research use only.</strong> Predictions are hypotheses that need laboratory validation. They must
+not be used for clinical diagnosis, patient care or medical decisions.</p>
+</blockquote>
+<h2 id="what-cellgemma-is">What CellGemma is<a class="anchor" href="#what-cellgemma-is" aria-label="Link to What CellGemma is">#</a></h2>
+<p>CellGemma is an open-weights model that Google DeepMind released on 1 December 2026. It is
+built on the Gemma 4 E4B language model.</p>
+<p><strong>CellGemma isn’t a chatbot.</strong> Even if you can load the weights in Ollama or LM Studio,
+typing a question won’t give you a gene expression prediction. This project handles two
+steps a standard chat interface skips.</p>
+<ol>
+<li><strong>Build the prompt.</strong> CellGemma expects gene rankings from a <strong>control cell</strong>’s
+normalized expression data and a description of the <strong>perturbation</strong>, all in the
+exact format used during training. One reference prompt is about 4,100 tokens long.</li>
+<li><strong>Decode the reply.</strong> CellGemma returns a ranked list of genes it expects to go up
+(<code>+GENE</code>) or down (<code>-GENE</code>). A separate, dataset-specific <strong>decoder</strong> turns that list
+into predicted expression values and log-fold changes for about 20,000 genes.</li>
+</ol>
+<p><a data-zoom="How a prediction is made: a perturbation and a control cell become a fixed prompt, the CellGemma language model writes a ranked gene list, and a decoder turns it into log-fold changes" href="images/how-it-works.png"><img loading="lazy" width="2560" height="1120" src="images/how-it-works.png" alt="How a prediction is made: a perturbation and a control cell become a fixed prompt, the CellGemma language model writes a ranked gene list, and a decoder turns it into log-fold changes"></a></p>
+<p>That makes it a tool for <em>in silico</em> experiments: ranking a compound panel by predicted effect
+on a target gene, asking what a knockdown does in K562 or HepG2 cells, or comparing the
+predicted signatures of drugs with different mechanisms, before committing bench time.
+Google reports that it recovered more of the achievable signal than a population-mean
+baseline in each of 32 held-out test settings; no independent benchmarks exist yet.</p>
+<p><a href="background.html">docs/background.md</a> explains the prompt format, the 13 decoders, the
+published accuracy numbers and the model&#39;s limits.</p>
+<h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to What you need">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mac</strong></td>
+<td>Apple silicon: any M1, M2, M3, M4 or M5 chip. Intel Macs cannot run MLX.</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td>14 (Sonoma) or newer</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>16 GB or more for the recommended 8-bit model. 8 GB Macs use a 4-bit model for exploration.</td>
+</tr>
+<tr>
+<td><strong>Disk</strong></td>
+<td>27 GB free for setup (23 GB with the 4-bit model). About 9 GB stays in use if you remove the original download afterwards.</td>
+</tr>
+<tr>
+<td><strong>Internet</strong></td>
+<td>For setup only: one 15.6 GB model download from Hugging Face plus about 1 GB of software. No account needed.</td>
+</tr>
+<tr>
+<td><strong>Software</strong></td>
+<td>Nothing to preinstall. Setup installs <a href="https://docs.astral.sh/uv/">uv</a>, which provides Python 3.12 and the packages, inside this folder. R is optional and only needed for the R example.</td>
+</tr>
+</tbody></table>
+</div><p><strong>Which model fits your Mac.</strong> Setup picks this for you from the amount of memory.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your Mac&#39;s memory</th>
+<th>Model</th>
+<th align="right">Disk</th>
+<th align="right">Memory in use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>16 GB or more</td>
+<td><strong>MLX 8-bit</strong> (default)</td>
+<td align="right">8.2 GB</td>
+<td align="right">about 8.5 GB</td>
+<td>Close to full precision on the one public example where it was compared</td>
+</tr>
+<tr>
+<td>8 GB</td>
+<td>MLX 4-bit</td>
+<td align="right">4.4 GB</td>
+<td align="right">about 5 GB</td>
+<td>Faster, but gene rankings drift from full precision. Exploration only.</td>
+</tr>
+</tbody></table>
+</div><p><strong>How long things take.</strong> Samples are generated one at a time, and each prediction usually
+uses 1 to 3 samples. On the M4 MacBook Pro (32 GB) this project was tested on, one sample of
+512 tokens (about 256 genes) took roughly 40 seconds and 1,024 tokens (about 512 genes) a
+little over a minute. Newer and Pro/Max chips are faster and older or base chips slower. See
+<a href="setup-guide.html#requirements-in-detail">docs/setup-guide.md</a> for measured numbers, what
+was and was not tested, and how to plan longer runs.</p>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>Open the <strong>Terminal</strong> app (press Command-Space, type <code>Terminal</code>, press Return) and run these
+three commands one at a time.</p>
+<p><strong>1. Get the code.</strong></p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>git <span class="hljs-built_in">clone</span> https://github.com/robert-mcdermott/cellgemma-mlx.git</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code><span class="hljs-built_in">cd</span> cellgemma-mlx</code></pre></div>
+<p>If macOS offers to install the &quot;command line developer tools&quot; at this point, accept, wait
+for it to finish and run the command again.</p>
+<p><strong>2. Set up.</strong> This checks your Mac, shows what it will install and download and how much
+disk it needs, and asks before doing anything.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./setup.sh</code></pre></div>
+<p>Setup installs the Python environment (about 1 GB), downloads the model from Hugging Face
+(15.6 GB, the slow part: about 10 minutes on a fast connection, much longer on a slow one)
+and converts it to MLX on your Mac (under a minute). If it is interrupted, run it again and
+it continues where it stopped.</p>
+<p><strong>3. Start the app.</strong></p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./start.sh</code></pre></div>
+<p>Your browser opens <a href="http://127.0.0.1:18792">http://127.0.0.1:18792</a>. Select <strong>Run prediction</strong>
+to try the prefilled example, Google&#39;s reference case of the drug Panobinostat on an A549
+lung cancer cell. The first result appears in about half a minute on a recent Mac.</p>
+<p>When you are done, stop the app to release the memory the model uses:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./stop.sh</code></pre></div>
+<p>From then on, <code>./start.sh</code> works offline and takes a few seconds.</p>
+<p>New to the terminal, or want to do each step by hand? Follow the
+<a href="setup-guide.html">step-by-step setup guide</a>.</p>
+<h2 id="using-the-web-app">Using the web app<a class="anchor" href="#using-the-web-app" aria-label="Link to Using the web app">#</a></h2>
+<p><strong>Predict</strong> runs one perturbation and shows the ranked genes, a chart and a table.</p>
+<ol>
+<li>Choose the perturbation type and fill it in: a drug (name, SMILES, concentration), one or
+more genes for a knockdown, activation or cytokine, or a treatment name.</li>
+<li>Choose the <strong>decoder</strong>, which is the dataset context the prediction is made in, and a
+<strong>control profile</strong>, the unperturbed starting cell. Two decoders come with 100 example
+cells each (A549 for <code>tahoe</code>, K562 for <code>k562</code>). For any other you add your own profile.</li>
+<li>Choose a run mode and select <strong>Run prediction</strong>.</li>
+</ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run mode</th>
+<th>Model samples</th>
+<th>Tokens per sample</th>
+<th>Seed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Quick</strong> (default)</td>
+<td>1</td>
+<td>256 (about 128 genes)</td>
+<td>unset</td>
+</tr>
+<tr>
+<td><strong>Research</strong></td>
+<td>3 by default, up to 5</td>
+<td>1,024 by default, up to 8,192</td>
+<td>42 by default, editable</td>
+</tr>
+</tbody></table>
+</div><p><strong>Why is there no chat box?</strong> CellGemma only accepts its own structured prompt. <strong>Preview
+prompt</strong> shows exactly what the model receives.</p>
+<p><strong>Screens</strong> runs many perturbations from a CSV file as a queued job, with optional readout
+genes scored across the whole screen. You can close the browser while it runs. If the app is
+stopped part-way, the screen is marked <em>interrupted</em> and <strong>Resume</strong> continues from the last
+finished row. Example files are in <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/screens">examples/screens</a>.</p>
+<p><a data-zoom="The Screens tab while a six-row dose-response screen is running, with the rows finished so far" href="images/web-app-screen-running.png"><img loading="lazy" width="2560" height="2532" src="images/web-app-screen-running.png" alt="The Screens tab while a six-row dose-response screen is running, with the rows finished so far"></a></p>
+<p><strong>Control profiles</strong> builds a control profile from your own <code>.h5ad</code> file of raw counts, or
+accepts one you made with the command line.</p>
+<p><strong>Reading results.</strong> With one sample the standard deviation shows as <em>not estimated</em>. With
+several, it measures variation between model samples, not biological variability or accuracy.
+The total log-fold change includes a shift shared by every perturbation in a dataset, so
+compare perturbations on the <strong>mean residual</strong>. Download the JSON to keep the gene lists,
+seeds and provenance record with your results.</p>
+<p><a href="web-app.html">docs/web-app.md</a> covers every tab, the CSV format, screen scores and how
+to interpret them.</p>
+<h2 id="python-jupyter-r-and-the-command-line">Python, Jupyter, R and the command line<a class="anchor" href="#python-jupyter-r-and-the-command-line" aria-label="Link to Python, Jupyter, R and the command line">#</a></h2>
+<p>All of these use the same toolkit as the web app. If the app is running they use the model
+it already holds in memory; otherwise the Python ones load the model themselves.</p>
+<p><strong>Jupyter.</strong> Five notebooks, saved with their output so you can read them on GitHub first.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./notebooks.sh</code></pre></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/01_quickstart.ipynb">01_quickstart</a></td>
+<td>a drug and a CRISPR knockdown, plots, saving results with provenance</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/02_speed_and_memory.ipynb">02_speed_and_memory</a></td>
+<td>how fast your Mac is and how much memory the model takes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/03_virtual_drug_screen.ipynb">03_virtual_drug_screen</a></td>
+<td>a resumable drug panel, readout genes, comparing mechanisms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/04_bring_your_own_h5ad.ipynb">04_bring_your_own_h5ad</a></td>
+<td>building a control profile from your own single-cell data</td>
+</tr>
+<tr>
+<td><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/notebooks/05_web_app_api.ipynb">05_web_app_api</a></td>
+<td>driving the web app from code, including queued screens</td>
+</tr>
+</tbody></table>
+</div><p><a data-zoom="The quickstart notebook in JupyterLab, showing the code and the chart of top predicted genes for Panobinostat" href="images/jupyter-notebook.png"><img loading="lazy" width="2880" height="2000" src="images/jupyter-notebook.png" alt="The quickstart notebook in JupyterLab, showing the code and the chart of top predicted genes for Panobinostat"></a></p>
+<p>The notebooks save their results, and <code>scripts/make_figures.py</code> turns those into figures like
+these two. First, the strongest predicted changes for a drug and for a knockdown (notebook 01).
+Then six drugs compared on their drug-specific change (notebook 03).</p>
+<p><a data-zoom="Top predicted gene expression changes for Panobinostat in A549 cells and for a MYC knockdown in K562 cells" href="images/fig-top-genes.png"><img loading="lazy" width="2400" height="1400" src="images/fig-top-genes.png" alt="Top predicted gene expression changes for Panobinostat in A549 cells and for a MYC knockdown in K562 cells"></a></p>
+<p><a data-zoom="Heat map of the 40 genes whose predicted drug-specific change differs most across six drugs in A549 cells" href="images/fig-drug-screen-heatmap.png"><img loading="lazy" width="2600" height="1080" src="images/fig-drug-screen-heatmap.png" alt="Heat map of the 40 genes whose predicted drug-specific change differs most across six drugs in A549 cells"></a></p>
+<p><strong>Python.</strong></p>
+<div class="code-block"><div>python</div><pre tabindex="0"><code><span class="hljs-keyword">from</span> cellgemma_kit <span class="hljs-keyword">import</span> CellGemma, make_backend
+
+cg = CellGemma(make_backend(<span class="hljs-string">&quot;auto&quot;</span>))    <span class="hljs-comment"># the running web app&#x27;s model, or load MLX here</span>
+
+control = cg.control(<span class="hljs-string">&quot;tahoe&quot;</span>, <span class="hljs-number">0</span>)        <span class="hljs-comment"># bundled A549 control cell</span>
+drug = cg.drug(<span class="hljs-string">&quot;Panobinostat&quot;</span>, <span class="hljs-string">&quot;Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1&quot;</span>, <span class="hljs-number">0.5</span>)
+result = cg.predict(drug, control, replicates=<span class="hljs-number">3</span>, max_new_tokens=<span class="hljs-number">1024</span>, seed=<span class="hljs-number">42</span>)
+
+<span class="hljs-built_in">print</span>(result.to_dataframe(top=<span class="hljs-number">15</span>))      <span class="hljs-comment"># consensus genes across replicates</span>
+<span class="hljs-built_in">print</span>(result.readout(<span class="hljs-string">&quot;MDM2&quot;</span>))           <span class="hljs-comment"># one gene&#x27;s predicted change</span></code></pre></div>
+<p>Run the scripts in <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/python">examples/python</a> with this project&#39;s Python, for example:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python examples/python/01_first_prediction.py</code></pre></div>
+<p><strong>R.</strong> <a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/r/cellgemma_client.R">examples/r/cellgemma_client.R</a> calls the running web
+app with the <code>curl</code> and <code>jsonlite</code> packages: one prediction, a plot and a queued screen.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>Rscript examples/r/cellgemma_client.R</code></pre></div>
+<p><strong>Command line.</strong></p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma predict --decoder k562 --knockdown MYC --replicates 3 --readout GYPB HBZ NPM1</code></pre></div>
+<p>More in <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/shell">examples/shell</a>, including <code>curl</code> calls to the app&#39;s API, and in
+<a href="python-r-jupyter.html">docs/python-r-jupyter.md</a>. The API itself is described in
+<a href="api-reference.html">docs/api-reference.md</a>.</p>
+<h2 id="your-own-data">Your own data<a class="anchor" href="#your-own-data" aria-label="Link to Your own data">#</a></h2>
+<p>The bundled control cells cover A549 and K562. For your own cell type, build a control
+profile from single-cell <strong>raw counts</strong> of unperturbed cells. The toolkit pseudobulks them,
+keeps the decoder&#39;s protein-coding genes, normalizes to the decoder&#39;s library depth and
+applies log1p, as the model&#39;s training data was prepared.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/cellgemma preprocess --h5ad my_experiment.h5ad --decoder tahoe \
+  --control-key treatment --control-value DMSO --layer counts --out my_control.json</code></pre></div>
+<p>Then predict with <code>--control-json my_control.json</code>, or add the file under <strong>Control
+profiles</strong> in the web app. The app can also read the <code>.h5ad</code> directly. Pick the decoder that
+matches your assay: decoders are not interchangeable between assay types. Notebook 04 walks
+through the steps and the quality checks.</p>
+<h2 id="how-it-fits-together">How it fits together<a class="anchor" href="#how-it-fits-together" aria-label="Link to How it fits together">#</a></h2>
+<dl class="architecture"><dt>Browser, R or curl</dt><dd>CellGemma web app (127.0.0.1:18792) → MLX model server (127.0.0.1:18790)</dd><dt>Python, notebooks or command line</dt><dd>cellgemma_kit → MLX model server, or MLX in the same process when the app is off</dd></dl><p><code>./start.sh</code> starts two programs on your Mac: an MLX server that holds the model, and the
+web app, which builds prompts, calls the model, applies the decoder and manages screens.
+Both listen only on the loopback address <code>127.0.0.1</code>, so other computers cannot reach them,
+and the app refuses requests that other web sites try to make through your browser.</p>
+<div class="code-block"><div>text</div><pre tabindex="0"><code>setup.sh, start.sh, stop.sh, notebooks.sh   one-line commands for everyday use
+scripts/          the launcher behind them, the model downloader, a self-test, the figure script
+src/cellgemma_kit the Python toolkit: prompts, preprocessing, decoder, screens, CLI
+service/          the web app (FastAPI) and its browser interface
+notebooks/        five Jupyter notebooks
+examples/         Python, R and shell examples, and screen CSV files
+docs/             guides, reference and the image gallery
+tests/            automated tests
+models/           created by setup: the download and the MLX conversion (not in git)
+data/             created by the app: screens, control profiles, logs (not in git)</code></pre></div>
+<h2 id="everyday-commands">Everyday commands<a class="anchor" href="#everyday-commands" aria-label="Link to Everyday commands">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>./start.sh</code></td>
+<td>start the app and open it in the browser</td>
+</tr>
+<tr>
+<td><code>./stop.sh</code></td>
+<td>stop the app and release its memory</td>
+</tr>
+<tr>
+<td><code>./notebooks.sh</code></td>
+<td>open the notebooks in JupyterLab</td>
+</tr>
+<tr>
+<td><code>./setup.sh</code></td>
+<td>install or repair; does only what is missing</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python scripts/cellgemma_app.py status</code></td>
+<td>show whether the app is running and where its files are</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python scripts/cellgemma_app.py slim</code></td>
+<td>delete the 15.5 GB original download once the model is converted</td>
+</tr>
+<tr>
+<td><code>.venv/bin/python scripts/smoke_test.py</code></td>
+<td>check that the running model answers the reference example correctly</td>
+</tr>
+</tbody></table>
+</div><p>Closing the browser tab does not stop the app: the model stays in memory until <code>./stop.sh</code>
+or you log out. Screens and control profiles are kept in the <code>data</code> folder between runs.
+To remove everything, stop the app and delete this folder.</p>
+<h2 id="limits-you-should-know">Limits you should know<a class="anchor" href="#limits-you-should-know" aria-label="Link to Limits you should know">#</a></h2>
+<ul>
+<li><strong>Research use only</strong>, as Google&#39;s model card states. Every prediction is a hypothesis.</li>
+<li><strong>Outputs vary from run to run.</strong> The model samples at temperature 0.7. Use replicates,
+look for genes that recur and record seeds.</li>
+<li><strong>Quantized weights are an approximation.</strong> The 8-bit MLX model matched full precision
+closely on one public example in a community benchmark; that does not establish
+equivalence on other inputs. The 4-bit model drifts visibly. Confirm findings that matter
+at full precision or at the bench.</li>
+<li><strong>A laptop is for exploration and small screens.</strong> The published workloads are thousands
+to millions of predictions and need GPU servers. Tens of perturbations are comfortable
+here; hundreds are an overnight run.</li>
+<li><strong>The decoder must match the assay</strong>, and inputs must be prepared the way the training
+data was. <code>cellgemma preprocess</code> does this for you.</li>
+<li><strong>Tested on one machine</strong>: an M4 MacBook Pro with 32 GB, macOS 27.2, 8-bit and 4-bit
+models. Other Apple silicon Macs should work but have not been measured here.</li>
+</ul>
+<h2 id="more-documentation">More documentation<a class="anchor" href="#more-documentation" aria-label="Link to More documentation">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Read</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="setup-guide.html">docs/setup-guide.md</a></td>
+<td>step-by-step setup, requirements in detail, manual setup, moving and removing</td>
+</tr>
+<tr>
+<td><a href="web-app.html">docs/web-app.md</a></td>
+<td>every tab of the web app, screen CSVs, scores and interpretation</td>
+</tr>
+<tr>
+<td><a href="python-r-jupyter.html">docs/python-r-jupyter.md</a></td>
+<td>the toolkit, notebooks, R, the command line, settings</td>
+</tr>
+<tr>
+<td><a href="api-reference.html">docs/api-reference.md</a></td>
+<td>the web app&#39;s HTTP API</td>
+</tr>
+<tr>
+<td><a href="background.html">docs/background.md</a></td>
+<td>what CellGemma is, how it works, how good it is</td>
+</tr>
+<tr>
+<td><a href="troubleshooting.html">docs/troubleshooting.md</a></td>
+<td>common problems and fixes</td>
+</tr>
+<tr>
+<td><a href="sources.html">docs/sources.md</a></td>
+<td>the papers, model card and benchmarks this is based on</td>
+</tr>
+<tr>
+<td><a href="gallery.html">docs/gallery.md</a></td>
+<td>screenshots, diagrams and figures you can reuse in articles and talks</td>
+</tr>
+</tbody></table>
+</div><h2 id="credits-and-license">Credits and license<a class="anchor" href="#credits-and-license" aria-label="Link to Credits and license">#</a></h2>
+<p>CellGemma is a Google DeepMind model released under Apache 2.0; see the
+<a href="https://huggingface.co/google/cellgemma-e4b">model card</a> and the
+<a href="https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf">technical report</a>,
+and cite them when you publish results. Inference uses Apple&#39;s
+<a href="https://github.com/ml-explore/mlx">MLX</a> and <a href="https://github.com/ml-explore/mlx-lm">mlx-lm</a>.
+This project is not affiliated with or endorsed by Google or Apple.</p>
+<p>The code in this repository is released under the <a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/LICENSE">Apache License 2.0</a>.</p>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/README.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><span></span><a href="setup-guide.html"><span class="label">Next</span>Setup guide</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#what-cellgemma-is">What CellGemma is</a><a href="#what-you-need">What you need</a><a href="#quick-start">Quick start</a><a href="#using-the-web-app">Using the web app</a><a href="#python-jupyter-r-and-the-command-line">Python, Jupyter, R and the command line</a><a href="#your-own-data">Your own data</a><a href="#how-it-fits-together">How it fits together</a><a href="#everyday-commands">Everyday commands</a><a href="#limits-you-should-know">Limits you should know</a><a href="#more-documentation">More documentation</a><a href="#credits-and-license">Credits and license</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

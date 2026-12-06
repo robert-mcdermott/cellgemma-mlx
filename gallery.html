@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image gallery · CellGemma MLX</title>
+<meta name="description" content="Browse example predictions, screenshots and figures from the local 8-bit model.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/gallery.html">
+<meta property="og:title" content="Image gallery · CellGemma MLX">
+<meta property="og:description" content="Browse example predictions, screenshots and figures from the local 8-bit model.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/gallery.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" >Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" aria-current="true">Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" aria-current="page">Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" aria-current="page">Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Reference</p>
+  <h1>Image gallery</h1>
+  <details class="jump"><summary>On this page</summary><a href="#the-web-app">The web app</a><a href="#jupyter">Jupyter</a><a href="#how-it-works">How it works</a><a href="#figures">Figures</a><a href="#making-them-again">Making them again</a></details>
+  <article><p>Screenshots, diagrams and figures from this project, for use in documentation, articles,
+talks and posts. Everything is in <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/images">docs/images</a>. The screenshots are 2x resolution
+(2,560 to 2,880 pixels wide), and the figures are 200 dpi.</p>
+<p>All of it is real output: the 8-bit MLX model on an Apple M4 with 32 GB of memory, the
+bundled example cells, and the settings named under each image. Predictions are sampled, so
+your own runs will differ in detail.</p>
+<h2 id="the-web-app">The web app<a class="anchor" href="#the-web-app" aria-label="Link to The web app">#</a></h2>
+<p><strong>Predict, drug.</strong> The reference example, Panobinostat 0.5 uM on an A549 control cell, in
+Research mode: three samples of 1,024 tokens, seed 42, with <code>HSP90AA1</code> and <code>MDM2</code> as readout
+genes.
+<a href="images/web-app.png">web-app.png</a> is the page down to the first rows of the gene table, and
+<a href="images/web-app-results.png">web-app-results.png</a> is the results panel alone.</p>
+<p><a data-zoom="Predict tab after a Research run of Panobinostat on an A549 cell" href="images/web-app.png"><img loading="lazy" width="2880" height="3460" src="images/web-app.png" alt="Predict tab after a Research run of Panobinostat on an A549 cell"></a></p>
+<p><strong>Predict, CRISPRi knockdown.</strong> MYC knockdown on a K562 control cell, Research mode, with
+<code>GYPB</code> and <code>NPM1</code> as readout genes.
+<a href="images/web-app-knockdown.png">web-app-knockdown.png</a></p>
+<p><a data-zoom="Predict tab after a Research run of a MYC knockdown on a K562 cell" href="images/web-app-knockdown.png"><img loading="lazy" width="2880" height="3460" src="images/web-app-knockdown.png" alt="Predict tab after a Research run of a MYC knockdown on a K562 cell"></a></p>
+<p><strong>Screens, running.</strong> A six-row Panobinostat dose-response screen, submitted from the R
+example, half-way through.
+<a href="images/web-app-screen-running.png">web-app-screen-running.png</a></p>
+<p><a data-zoom="Screens tab with a screen in progress" href="images/web-app-screen-running.png"><img loading="lazy" width="2560" height="2532" src="images/web-app-screen-running.png" alt="Screens tab with a screen in progress"></a></p>
+<p><strong>Screens, finished.</strong> Two finished screens, with the knockdown screen from notebook 05
+opened to show its result files and summary table.
+<a href="images/web-app-screen-results.png">web-app-screen-results.png</a></p>
+<p><a data-zoom="Screens tab with a finished screen opened" href="images/web-app-screen-results.png"><img loading="lazy" width="2880" height="2000" src="images/web-app-screen-results.png" alt="Screens tab with a finished screen opened"></a></p>
+<p><strong>Control profiles.</strong> One saved profile, pooled from 300 control cells, with its gene
+coverage.
+<a href="images/web-app-control-profiles.png">web-app-control-profiles.png</a></p>
+<p><a data-zoom="Control profiles tab with one saved profile" href="images/web-app-control-profiles.png"><img loading="lazy" width="2880" height="2000" src="images/web-app-control-profiles.png" alt="Control profiles tab with one saved profile"></a></p>
+<p><strong>API and help.</strong> The curl, Python and R snippets the app shows.
+<a href="images/web-app-api-help.png">web-app-api-help.png</a></p>
+<p><a data-zoom="API and help tab" href="images/web-app-api-help.png"><img loading="lazy" width="2560" height="2984" src="images/web-app-api-help.png" alt="API and help tab"></a></p>
+<h2 id="jupyter">Jupyter<a class="anchor" href="#jupyter" aria-label="Link to Jupyter">#</a></h2>
+<p>The quickstart notebook open in JupyterLab at its first chart.
+<a href="images/jupyter-notebook.png">jupyter-notebook.png</a></p>
+<p><a data-zoom="The quickstart notebook in JupyterLab" href="images/jupyter-notebook.png"><img loading="lazy" width="2880" height="2000" src="images/jupyter-notebook.png" alt="The quickstart notebook in JupyterLab"></a></p>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to How it works">#</a></h2>
+<p><strong>The two stages.</strong> <a href="images/how-it-works.png">how-it-works.png</a>, with an editable
+<a href="images/how-it-works.svg">SVG</a>.</p>
+<p><a data-zoom="A perturbation and a control cell become a fixed prompt, the language model writes a ranked gene list, and a decoder turns it into log-fold changes" href="images/how-it-works.png"><img loading="lazy" width="2560" height="1120" src="images/how-it-works.png" alt="A perturbation and a control cell become a fixed prompt, the language model writes a ranked gene list, and a decoder turns it into log-fold changes"></a></p>
+<p><strong>What the model reads and writes.</strong> The reference example&#39;s real prompt and one real answer,
+both shortened. <a href="images/prompt-and-answer.png">prompt-and-answer.png</a></p>
+<p><a data-zoom="The prompt for Panobinostat on an A549 cell beside the model's answer" href="images/prompt-and-answer.png"><img loading="lazy" width="2560" height="1440" src="images/prompt-and-answer.png" alt="The prompt for Panobinostat on an A549 cell beside the model's answer"></a></p>
+<h2 id="figures">Figures<a class="anchor" href="#figures" aria-label="Link to Figures">#</a></h2>
+<p><strong>Top predicted genes.</strong> From notebook 01: three samples of 512 tokens each. Bars are the
+mean predicted log-fold change and the lines are the standard deviation between samples.
+<a href="images/fig-top-genes.png">fig-top-genes.png</a> has both panels;
+<a href="images/fig-top-genes-drug.png">fig-top-genes-drug.png</a> and
+<a href="images/fig-top-genes-knockdown.png">fig-top-genes-knockdown.png</a> have one each.</p>
+<p><a data-zoom="Top predicted changes for Panobinostat in A549 cells and for a MYC knockdown in K562 cells" href="images/fig-top-genes.png"><img loading="lazy" width="2400" height="1400" src="images/fig-top-genes.png" alt="Top predicted changes for Panobinostat in A549 cells and for a MYC knockdown in K562 cells"></a></p>
+<p><strong>Drug screen heat map.</strong> From notebook 03: six drugs on one A549 control cell, three samples
+of 512 tokens each. Colour is the drug-specific change (mean residual) for the 40 genes that
+vary most between the drugs. A gene no sample called for a drug has a residual of zero.
+<a href="images/fig-drug-screen-heatmap.png">fig-drug-screen-heatmap.png</a></p>
+<p><a data-zoom="Heat map of drug-specific predicted changes for six drugs" href="images/fig-drug-screen-heatmap.png"><img loading="lazy" width="2600" height="1080" src="images/fig-drug-screen-heatmap.png" alt="Heat map of drug-specific predicted changes for six drugs"></a></p>
+<p><strong>Drug similarity.</strong> The same screen: correlation between the drugs&#39; residual signatures
+across all genes. In this small run the two HDAC inhibitors, Panobinostat and Vorinostat, do
+not come out as similar (r = 0.10), so do not read this figure as showing that a short
+screen recovers mechanism of action.
+<a href="images/fig-drug-similarity.png">fig-drug-similarity.png</a></p>
+<p><a data-zoom="Correlation matrix of residual signatures for six drugs" href="images/fig-drug-similarity.png"><img loading="lazy" width="1400" height="1200" src="images/fig-drug-similarity.png" alt="Correlation matrix of residual signatures for six drugs"></a></p>
+<h2 id="making-them-again">Making them again<a class="anchor" href="#making-them-again" aria-label="Link to Making them again">#</a></h2>
+<p>The figures come from the results that notebooks 01 and 03 save in <code>notebooks/results/</code>:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python scripts/make_figures.py</code></pre></div>
+<p><code>--dpi 300</code> gives print resolution and <code>--out</code> writes somewhere other than <code>docs/images</code>.</p>
+<p>The screenshots were taken from the running app and from JupyterLab with a headless browser
+at twice the normal pixel density. The diagram is a hand-written SVG, so its text and colours
+can be edited directly.</p>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/gallery.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="troubleshooting.html"><span class="label">Previous</span>Troubleshooting</a><span></span></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#the-web-app">The web app</a><a href="#jupyter">Jupyter</a><a href="#how-it-works">How it works</a><a href="#figures">Figures</a><a href="#making-them-again">Making them again</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

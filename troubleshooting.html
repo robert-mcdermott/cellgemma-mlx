@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting · CellGemma MLX</title>
+<meta name="description" content="Resolve setup, model server, prediction and notebook problems on your Mac.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/troubleshooting.html">
+<meta property="og:title" content="Troubleshooting · CellGemma MLX">
+<meta property="og:description" content="Resolve setup, model server, prediction and notebook problems on your Mac.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/troubleshooting.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Reference</p>
+  <h1>Troubleshooting</h1>
+  <details class="jump"><summary>On this page</summary><a href="#setup">Setup</a><a href="#starting-and-stopping">Starting and stopping</a><a href="#running-predictions">Running predictions</a><a href="#notebooks-and-code">Notebooks and code</a><a href="#starting-over">Starting over</a><a href="#checking-the-installation">Checking the installation</a></details>
+  <article><p>Start with these two commands. The first shows what is installed and running, the second
+shows the app&#39;s recent log.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python scripts/cellgemma_app.py status</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code><span class="hljs-built_in">tail</span> -n 40 data/logs/app.log</code></pre></div>
+<h2 id="setup">Setup<a class="anchor" href="#setup" aria-label="Link to Setup">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>permission denied: ./setup.sh</code></td>
+<td>Run <code>chmod +x setup.sh start.sh stop.sh notebooks.sh</code>, or run it as <code>bash setup.sh</code>.</td>
+</tr>
+<tr>
+<td><code>command not found: git</code>, or a dialog about developer tools</td>
+<td>Accept the dialog&#39;s <strong>Install</strong>, wait until it finishes, then repeat the command.</td>
+</tr>
+<tr>
+<td>&quot;needs a Mac with Apple silicon&quot;</td>
+<td>The Mac has an Intel processor. MLX does not run on Intel Macs.</td>
+</tr>
+<tr>
+<td>&quot;uv was installed but this window cannot find it yet&quot;</td>
+<td>Close the Terminal window, open a new one, <code>cd</code> into the folder and run <code>./setup.sh</code> again.</td>
+</tr>
+<tr>
+<td>&quot;Not enough disk space&quot;</td>
+<td>Free space, choose the smaller model with <code>./setup.sh --bits 4</code>, or keep the models on another drive (<a href="setup-guide.html#setting-up-by-hand">setup guide</a>).</td>
+</tr>
+<tr>
+<td>The download stalls or the connection drops</td>
+<td>Run <code>./setup.sh</code> again. It resumes the download.</td>
+</tr>
+<tr>
+<td>&quot;You are sending unauthenticated requests to the HF Hub&quot; during the download</td>
+<td>Harmless. The model is public and needs no account or token.</td>
+</tr>
+<tr>
+<td>&quot;A different model revision is in ...&quot;</td>
+<td>The folder holds another revision of the model. Move it aside, or point <code>CELLGEMMA_MODEL_DIR</code> at a new folder.</td>
+</tr>
+<tr>
+<td>&quot;Refusing to download over unrecognized files&quot;</td>
+<td>The download folder contains files setup did not put there. Move them, or set <code>CELLGEMMA_MODEL_DIR</code> to a new folder.</td>
+</tr>
+<tr>
+<td>&quot;Incomplete MLX model at ...&quot;</td>
+<td>A previous conversion was interrupted outside setup. Delete that folder and run <code>./setup.sh</code> again.</td>
+</tr>
+<tr>
+<td>The conversion fails or the Mac becomes very slow during it</td>
+<td>Converting loads the full-precision weights and can need more memory than running the model. Close other apps and retry.</td>
+</tr>
+<tr>
+<td>Packages fail to install behind a proxy or firewall</td>
+<td>uv needs to reach <code>pypi.org</code> and <code>files.pythonhosted.org</code>, and the model download needs <code>huggingface.co</code>. Ask your IT group, or try another network for setup only.</td>
+</tr>
+</tbody></table>
+</div><h2 id="starting-and-stopping">Starting and stopping<a class="anchor" href="#starting-and-stopping" aria-label="Link to Starting and stopping">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Port 18790 (or 18792) on 127.0.0.1 is in use&quot;</td>
+<td>Another program, or an earlier copy of this app, is using the port. Run <code>./stop.sh</code>, then <code>./start.sh</code>. If it persists, find the program with <code>lsof -i :18792</code>.</td>
+</tr>
+<tr>
+<td>&quot;CellGemma is already running, but not from this folder with this model&quot;</td>
+<td>One copy of the app runs per user account. Another copy of this project, or a different <code>--bits</code>, started it. Run <code>./stop.sh</code>, then <code>./start.sh</code>.</td>
+</tr>
+<tr>
+<td>&quot;CellGemma failed to start&quot;</td>
+<td>Read the end of <code>data/logs/app.log</code>. The usual causes are too little free memory and a moved or deleted model folder.</td>
+</tr>
+<tr>
+<td>The browser shows &quot;Could not reach the app&quot;</td>
+<td>The app was stopped or the Mac restarted. Run <code>./start.sh</code>.</td>
+</tr>
+<tr>
+<td>The browser shows &quot;This app only answers requests made on this Mac&quot;</td>
+<td>Open it as <code>http://127.0.0.1:18792</code>, not through another host name, a proxy or a tunnel.</td>
+</tr>
+<tr>
+<td>Everything broke after moving or renaming the folder</td>
+<td>Delete the <code>.venv</code> folder and run <code>./setup.sh</code>. The models are not downloaded again.</td>
+</tr>
+<tr>
+<td>The app is still using memory after closing the browser</td>
+<td>That is expected. <code>./stop.sh</code> releases it.</td>
+</tr>
+</tbody></table>
+</div><h2 id="running-predictions">Running predictions<a class="anchor" href="#running-predictions" aria-label="Link to Running predictions">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Very slow, fans at full speed, Memory Pressure red</td>
+<td>The Mac is out of free memory. Close other apps, make sure the model is not loaded twice (web app plus a notebook using the <code>mlx</code> backend), or use the 4-bit model.</td>
+</tr>
+<tr>
+<td>A prediction or screen seems stuck</td>
+<td>Samples run one at a time and a long one takes minutes. <code>tail -f data/logs/app.log</code> shows activity. Full-length samples (8,192 tokens) take around ten minutes each on an M4.</td>
+</tr>
+<tr>
+<td>A screen stopped when the laptop slept</td>
+<td>Open <strong>Screens</strong> and select <strong>Resume</strong>. To prevent sleep during a long run, keep the Mac plugged in and run <code>caffeinate -i</code> in a Terminal window.</td>
+</tr>
+<tr>
+<td>&quot;No model server at <a href="http://127.0.0.1:18790/v1">http://127.0.0.1:18790/v1</a>&quot;</td>
+<td>You chose the <code>mlx-server</code> backend but the app is not running. Run <code>./start.sh</code>, or use the <code>auto</code> or <code>mlx</code> backend.</td>
+</tr>
+<tr>
+<td>&quot;No converted MLX model found&quot;</td>
+<td>Setup has not finished. Run <code>./setup.sh</code>.</td>
+</tr>
+<tr>
+<td><code>ValueError</code> or &quot;unknown model type&quot; when loading in Python</td>
+<td>An old <code>mlx-lm</code>. Run <code>uv pip install --python .venv/bin/python -U &quot;mlx-lm&gt;=0.31.3&quot;</code>.</td>
+</tr>
+<tr>
+<td>&quot;No knowledge-graph sentence for ...&quot;</td>
+<td>Use the uppercase HGNC symbol of a protein-coding gene. <code>cellgemma kg GENE</code> checks one.</td>
+</tr>
+<tr>
+<td>&quot;Readout genes not in the ... gene list&quot;</td>
+<td>The gene is not among the decoder&#39;s genes. Check the spelling and that it is protein-coding.</td>
+</tr>
+<tr>
+<td>&quot;No control profiles for this decoder&quot;</td>
+<td>Only <code>tahoe</code> and <code>k562</code> have bundled cells. Add a profile under <strong>Control profiles</strong>.</td>
+</tr>
+<tr>
+<td>Gene coverage is low after building a control profile</td>
+<td>The variable names are probably Ensembl IDs or mouse symbols. Give the <code>var</code> column that holds HGNC symbols.</td>
+</tr>
+<tr>
+<td>Results differ from a colleague&#39;s, or between runs</td>
+<td>Expected: the model samples. Compare consensus over replicates and record seeds. Even with the same seed, results can differ between Macs, MLX versions and 4-bit versus 8-bit.</td>
+</tr>
+<tr>
+<td>Standard deviation shows &quot;not estimated&quot;</td>
+<td>It needs at least two samples. Use Research mode or more replicates.</td>
+</tr>
+</tbody></table>
+</div><h2 id="notebooks-and-code">Notebooks and code<a class="anchor" href="#notebooks-and-code" aria-label="Link to Notebooks and code">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ModuleNotFoundError: cellgemma_kit</code></td>
+<td>The notebook or script is not using this project&#39;s Python. Start Jupyter with <code>./notebooks.sh</code>, or select <code>.venv/bin/python</code> as the interpreter.</td>
+</tr>
+<tr>
+<td>A notebook loads the model although the app is running</td>
+<td>The first code cell sets <code>BACKEND</code>; leave it as <code>&quot;auto&quot;</code>.</td>
+</tr>
+<tr>
+<td>The R script says &quot;No CellGemma app at ...&quot;</td>
+<td>Start the app with <code>./start.sh</code>.</td>
+</tr>
+<tr>
+<td><code>there is no package called &#39;curl&#39;</code> in R</td>
+<td>In R, run <code>install.packages(c(&quot;curl&quot;, &quot;jsonlite&quot;))</code>.</td>
+</tr>
+<tr>
+<td>A long API call times out in my own client</td>
+<td>Set a long timeout. The examples use one hour. For long runs submit a screen instead and poll it.</td>
+</tr>
+</tbody></table>
+</div><h2 id="starting-over">Starting over<a class="anchor" href="#starting-over" aria-label="Link to Starting over">#</a></h2>
+<p>To redo the conversion, delete <code>models/cellgemma-mlx-8bit</code> (or <code>-4bit</code>) and run
+<code>./setup.sh</code>. To rebuild the environment, delete <code>.venv</code> and run <code>./setup.sh</code>. Neither
+downloads the model again as long as <code>models/cellgemma-e4b</code> still holds the full weights.
+To remove the app&#39;s stored screens and profiles, stop the app and delete <code>data</code>.</p>
+<h2 id="checking-the-installation">Checking the installation<a class="anchor" href="#checking-the-installation" aria-label="Link to Checking the installation">#</a></h2>
+<p>With the app running, the self-test sends Google&#39;s reference example to the model and
+checks the prompt length, the output format and the decoder:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python scripts/smoke_test.py</code></pre></div>
+<p>The automated tests run without the model in a few seconds. They need the test tools once:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>uv pip install --python .venv/bin/python -e <span class="hljs-string">&quot;.[dev]&quot;</span></code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>CELLGEMMA_MODEL_DIR=models/cellgemma-e4b .venv/bin/python -m pytest -q</code></pre></div>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/troubleshooting.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="api-reference.html"><span class="label">Previous</span>HTTP API</a><a href="gallery.html"><span class="label">Next</span>Image gallery</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#setup">Setup</a><a href="#starting-and-stopping">Starting and stopping</a><a href="#running-predictions">Running predictions</a><a href="#notebooks-and-code">Notebooks and code</a><a href="#starting-over">Starting over</a><a href="#checking-the-installation">Checking the installation</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web app API reference · CellGemma MLX</title>
+<meta name="description" content="Local endpoints, request objects, jobs, control profiles and errors.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/api-reference.html">
+<meta property="og:title" content="Web app API reference · CellGemma MLX">
+<meta property="og:description" content="Local endpoints, request objects, jobs, control profiles and errors.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/api-reference.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" aria-current="page">HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" >Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" aria-current="page">HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Reference</p>
+  <h1>Web app API reference</h1>
+  <details class="jump"><summary>On this page</summary><a href="#endpoints">Endpoints</a><a href="#objects">Objects</a><a href="#post-v1predict">POST /v1/predict</a><a href="#jobs">Jobs</a><a href="#control-profile-json">Control profile JSON</a><a href="#post-v1controlsh5ad-multipart">POST /v1/controls/h5ad (multipart)</a><a href="#errors">Errors</a><a href="#calling-the-model-directly">Calling the model directly</a></details>
+  <article><p>The web app serves an HTTP API on your Mac while it is running (<code>./start.sh</code>).</p>
+<p>Base URL: <code>http://127.0.0.1:18792</code>. Interactive OpenAPI documentation is at
+<a href="http://127.0.0.1:18792/docs">http://127.0.0.1:18792/docs</a>.</p>
+<p>There is no key or login. The app listens only on the loopback address, answers only
+requests addressed to <code>127.0.0.1</code> or <code>localhost</code>, and refuses requests that carry another
+web site&#39;s <code>Origin</code> header. Do not put a proxy or tunnel in front of it: anyone who can
+reach it can read and delete your control profiles and screens.</p>
+<p>Examples in <a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/python/03_web_app_api.py">Python</a>, <a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/r/cellgemma_client.R">R</a>
+and <a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/examples/shell/curl_examples.sh">curl</a>.</p>
+<h2 id="endpoints">Endpoints<a class="anchor" href="#endpoints" aria-label="Link to Endpoints">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method and path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /v1/info</code></td>
+<td>model, MLX model folder name, backend, limits, disclaimer, whether the app is in mock mode</td>
+</tr>
+<tr>
+<td><code>GET /v1/decoders</code></td>
+<td>the 13 decoders with modality, dataset, assay, expected perturbation field, library depth</td>
+</tr>
+<tr>
+<td><code>GET /v1/controls/bundled</code></td>
+<td>bundled example control cells (<code>tahoe</code>: A549, <code>k562</code>: K562; 100 each)</td>
+</tr>
+<tr>
+<td><code>GET /v1/kg/{gene}</code></td>
+<td>a gene&#39;s knowledge-graph sentence</td>
+</tr>
+<tr>
+<td><code>POST /v1/prompt</code></td>
+<td>the exact prompt for a perturbation and control (query: <code>decoder</code>, <code>bundled_cell</code>, <code>control_id</code>)</td>
+</tr>
+<tr>
+<td><code>POST /v1/predict</code></td>
+<td>synchronous prediction for one perturbation</td>
+</tr>
+<tr>
+<td><code>GET /v1/controls</code></td>
+<td>your saved control profiles</td>
+</tr>
+<tr>
+<td><code>POST /v1/controls</code></td>
+<td>add a control profile JSON (from <code>cellgemma preprocess</code>)</td>
+</tr>
+<tr>
+<td><code>POST /v1/controls/h5ad</code></td>
+<td>build profile(s) from an uploaded <code>.h5ad</code> of raw counts (multipart)</td>
+</tr>
+<tr>
+<td><code>DELETE /v1/controls/{control_id}</code></td>
+<td>delete one of your profiles</td>
+</tr>
+<tr>
+<td><code>POST /v1/jobs</code></td>
+<td>submit a screen (JSON)</td>
+</tr>
+<tr>
+<td><code>POST /v1/jobs/csv</code></td>
+<td>submit a screen from a CSV file (multipart)</td>
+</tr>
+<tr>
+<td><code>GET /v1/jobs</code></td>
+<td>your screens, newest first</td>
+</tr>
+<tr>
+<td><code>GET /v1/jobs/{id}</code></td>
+<td>job status and progress</td>
+</tr>
+<tr>
+<td><code>GET /v1/jobs/{id}/summary?limit=200</code></td>
+<td>summary rows (partial while running)</td>
+</tr>
+<tr>
+<td><code>GET /v1/jobs/{id}/files/{name}</code></td>
+<td><code>summary.csv</code>, <code>replicates.jsonl</code>, <code>provenance.json</code>, <code>request.json</code>, <code>rows.jsonl</code>, <code>vectors.zip</code></td>
+</tr>
+<tr>
+<td><code>POST /v1/jobs/{id}/cancel</code></td>
+<td>stop a queued or running job (finished perturbations are kept)</td>
+</tr>
+<tr>
+<td><code>POST /v1/jobs/{id}/resume</code></td>
+<td>continue an interrupted, failed or cancelled job</td>
+</tr>
+</tbody></table>
+</div><p>A <em>job</em> is a screen: the Screens tab of the app uses these endpoints.</p>
+<h2 id="objects">Objects<a class="anchor" href="#objects" aria-label="Link to Objects">#</a></h2>
+<h3 id="perturbation">Perturbation<a class="anchor" href="#perturbation" aria-label="Link to Perturbation">#</a></h3>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;drug&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Panobinostat&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;smiles&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;concentration&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.5</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;unit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;uM&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;pano_0.5&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;knockdown&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;MYC&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;knockdown&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;MYC&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;MAX&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;activation&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;BCL2L11&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cytokine&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;IFNG&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;clinical&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;anti-PD-1&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;raw&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&lt;pre-formatted perturbation text&gt;&quot;</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>id</code> is optional; set it when the same drug appears at several doses in one screen. Drug
+combinations: <code>;</code>-separated <code>name</code>, <code>smiles</code> and <code>concentration</code>.</p>
+<h3 id="control">Control<a class="anchor" href="#control" aria-label="Link to Control">#</a></h3>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tahoe&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;bundled_cell&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tahoe&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;control_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ctl_3f2a9c1d0b7e&quot;</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p>Omitting the decoder uses the uploaded profile&#39;s decoder, or Tahoe for
+bundled cells. An explicit mismatch returns HTTP 400 for prompt previews,
+predictions and job submissions, including CSV uploads.</p>
+<h3 id="sampling">Sampling<a class="anchor" href="#sampling" aria-label="Link to Sampling">#</a></h3>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;replicates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;max_new_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1024</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;temperature&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.7</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p>Defaults: 3 replicates, 1,024 tokens, temperature 0.7, top-p 0.95 and top-k 64 (fixed). Omit <code>seed</code> for an unseeded run.</p>
+<h2 id="post-v1predict">POST /v1/predict<a class="anchor" href="#post-v1predict" aria-label="Link to POST /v1/predict">#</a></h2>
+<p>Request:</p>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;perturbation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;knockdown&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;MYC&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;control&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;k562&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;bundled_cell&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sampling&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;replicates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;max_new_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1024</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;readout_genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;GYPB&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;NPM1&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;top&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;include_vectors&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Response (abridged):</p>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;perturbation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;knockdown-MYC&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;kind&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;knockdown&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;label&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;knockdown: MYC&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Gene knockdown: MYC\nMYC functional EP300 ...&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;k562&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;control_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GGGACCTGTCATGGCC-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;n_replicates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replicate_overlap_top50&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.41</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replicates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;replicate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;up&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;GYPB&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;down&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;RPL38&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+                  <span class="hljs-attr">&quot;n_unknown_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;completion_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1024</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;finish_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;length&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;top_genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;gene&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GYPB&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;direction&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;up&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;frequency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mean_rank&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3</span><span class="hljs-punctuation">,</span>
+                 <span class="hljs-attr">&quot;mean_lfc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.4478</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;sd_lfc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.021</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mean_residual&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3139</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;readouts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;GYPB&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;mean_lfc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.45</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;sd_lfc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.02</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;t&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">37.1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mean_residual&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3139</span><span class="hljs-punctuation">,</span>
+                        <span class="hljs-attr">&quot;baseline_only&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;frac_called_up&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;frac_called_down&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;provenance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;model_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;google/cellgemma-e4b&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;revision&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&lt;commit&gt;&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;k562&quot;</span><span class="hljs-punctuation">,</span>
+                 <span class="hljs-attr">&quot;sampling&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;temperature&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.7</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top_p&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.95</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top_k&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">64</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;max_new_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1024</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+                 <span class="hljs-attr">&quot;backend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;backend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;mlx-server&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;base_url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://127.0.0.1:18790/v1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mlx&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.32.5&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;mlx-lm&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.32.2&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+                 <span class="hljs-attr">&quot;timestamp_utc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;research_use_only&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mock_mode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;disclaimer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Research use only. ...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Field meanings:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>frequency</code></td>
+<td>fraction of replicates that called the gene in this direction</td>
+</tr>
+<tr>
+<td><code>mean_rank</code></td>
+<td>mean position in the ranked list when called (0 = strongest)</td>
+</tr>
+<tr>
+<td><code>mean_lfc</code> / <code>sd_lfc</code></td>
+<td>predicted log-fold change versus the control (natural log), across replicates; includes the dataset mean shift</td>
+</tr>
+<tr>
+<td><code>mean_residual</code></td>
+<td>perturbation-specific change (decoder output) beyond the mean shift</td>
+</tr>
+<tr>
+<td><code>finish_reason</code></td>
+<td><code>length</code> = stopped at <code>max_new_tokens</code>; <code>stop</code> = the model ended its list</td>
+</tr>
+<tr>
+<td><code>include_vectors: true</code></td>
+<td>adds <code>genes</code>, <code>mean_lfc</code>, <code>sd_lfc</code> and <code>mean_residual</code> for every gene in the decoder</td>
+</tr>
+<tr>
+<td><code>replicates[].seed</code></td>
+<td>seed used for that sample (base seed plus its index), or <code>null</code> for an unseeded run. <code>sampling.seed</code> is the base seed you asked for</td>
+</tr>
+</tbody></table>
+</div><p>With one sample, <code>sd_lfc</code> and the readout <code>t</code> are <strong>null</strong>. The full SD vector
+has one null per gene. Clients that previously assumed numeric zeros must handle
+missing values. With multiple samples, SD uses the sample standard deviation
+across model predictions.</p>
+<p><code>POST /v1/predict</code> waits for the result, so it is limited to 5 samples of up to 8,192
+tokens each. Screens allow 20 replicates per row. <code>GET /v1/info</code> reports the limits in
+force, and <a href="python-r-jupyter.html#settings">python-r-jupyter.md</a> says how to change them.
+Samples are generated one at a time: set a generous client timeout (the examples use one hour).</p>
+<h2 id="jobs">Jobs<a class="anchor" href="#jobs" aria-label="Link to Jobs">#</a></h2>
+<h3 id="post-v1jobs">POST /v1/jobs<a class="anchor" href="#post-v1jobs" aria-label="Link to POST /v1/jobs">#</a></h3>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;antigen-screen-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;perturbations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;drug&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;smiles&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;concentration&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;d1&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;control&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tahoe&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;control_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ctl_3f2a9c1d0b7e&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sampling&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;replicates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;max_new_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">512</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;readout_genes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;CD274&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;save_vectors&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Returns <code>202 {&quot;id&quot;: &quot;job_...&quot;, &quot;status&quot;: &quot;queued&quot;, &quot;n_total&quot;: N, &quot;status_url&quot;: &quot;/v1/jobs/job_...&quot;}</code>.
+Everything is validated before queueing (perturbation formats, unique ids, readout genes in the
+decoder&#39;s gene list, the control exists).</p>
+<h3 id="post-v1jobscsv-multipart">POST /v1/jobs/csv (multipart)<a class="anchor" href="#post-v1jobscsv-multipart" aria-label="Link to POST /v1/jobs/csv (multipart)">#</a></h3>
+<p>Form fields: <code>file</code> (CSV), <code>name</code>, <code>decoder</code>, <code>bundled_cell</code> or <code>control_id</code>, <code>replicates</code>,
+<code>max_new_tokens</code>, <code>temperature</code>, <code>seed</code>, <code>readout_genes</code> (space- or comma-separated).</p>
+<p>CSV columns: <code>id, type, name, smiles, concentration, unit, genes, text</code> (extra columns are ignored).
+Examples: <code>examples/screens/*.csv</code>.</p>
+<h3 id="job-results">Job results<a class="anchor" href="#job-results" aria-label="Link to Job results">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>summary.csv</code></td>
+<td>One row per perturbation. Readout columns include <code>&lt;GENE&gt;_mean_lfc</code>, <code>_mean_residual</code>, <code>_baseline_only</code>, <code>_sd_lfc</code>, <code>_t</code>, <code>_frac_up</code>, <code>_frac_down</code>, <code>_reference_z</code> and <code>_z</code>.</td>
+</tr>
+<tr>
+<td><code>replicates.jsonl</code></td>
+<td>every replicate&#39;s raw output, parsed up/down genes, prompt digest, finish reason and individual seed when available</td>
+</tr>
+<tr>
+<td><code>vectors.zip</code></td>
+<td><code>chunk_*.npz</code> with <code>ids</code>, <code>genes</code>, <code>mean_lfc</code>, <code>sd_lfc</code>, <code>mean_residual</code> (perturbations x genes)</td>
+</tr>
+<tr>
+<td><code>provenance.json</code></td>
+<td>model revision, decoder, control, sampling, backend, software versions, job id</td>
+</tr>
+<tr>
+<td><code>request.json</code></td>
+<td>the submitted request</td>
+</tr>
+</tbody></table>
+</div><p>The app streams <code>vectors.zip</code> in blocks. For large screens, use a client that writes
+directly to disk; the browser holds the download in memory. The same files are on disk in
+<code>data/jobs/&lt;job id&gt;/</code>.</p>
+<p>Load vectors in Python:</p>
+<div class="code-block"><div>python</div><pre tabindex="0"><code><span class="hljs-keyword">from</span> cellgemma_kit.screen <span class="hljs-keyword">import</span> load_vectors
+ids, genes, lfc = load_vectors(<span class="hljs-string">&quot;unzipped_job_folder&quot;</span>, field=<span class="hljs-string">&quot;mean_residual&quot;</span>)</code></pre></div>
+<p>For each gene, <code>_t</code> is mean total log-fold change divided by
+<code>max(sd / sqrt(M), 0.001)</code> across M model samples. <code>_reference_z</code>
+standardizes this score across <strong>all</strong> rows, including baseline-only rows.
+Identical scores give zero. These are consistency scores without a statistical
+significance interpretation.</p>
+<p>The candidate score <code>_z</code> equals <code>_reference_z</code> only if at least one sample
+called the gene. Otherwise <code>_baseline_only</code> is true, residual is zero,
+and <code>_z</code> is blank. A shared baseline can give a large <code>_t</code> even with no
+calls. Sort by <code>_z</code>, never by <code>_reference_z</code> or <code>_t</code> alone. The default
+summary orders candidates by descending <code>_z</code> for the first readout, with
+unranked rows last. Eligibility is independent for each readout.</p>
+<p>With one sample, the CSV leaves SD, t and both z-scores blank, keeps input
+order and omits score ranking. The
+corresponding SD entries are NaN in NPZ files. Screen seeds advance by
+1,000 per input row and by one per sample within the row.</p>
+<h2 id="control-profile-json">Control profile JSON<a class="anchor" href="#control-profile-json" aria-label="Link to Control profile JSON">#</a></h2>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;decoder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tahoe&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;cell_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my-DMSO-pool&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;expression&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;GAPDH&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3.91</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;ACTB&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3.77</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;...&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.12</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;n_cells&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">412</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;decoder_gene_coverage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.93</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>expression</code> holds log1p-normalized values for non-zero genes (uppercase HGNC symbols) and is
+expanded onto the decoder&#39;s gene list. Produce it with <code>cellgemma preprocess</code> or
+<code>ControlProfile.to_dict()</code>; do not hand-normalize.</p>
+<h2 id="post-v1controlsh5ad-multipart">POST /v1/controls/h5ad (multipart)<a class="anchor" href="#post-v1controlsh5ad-multipart" aria-label="Link to POST /v1/controls/h5ad (multipart)">#</a></h2>
+<p>Form fields: <code>file</code> (<code>.h5ad</code> with raw integer counts), <code>decoder</code>, <code>control_key</code> and
+<code>control_values</code> (obs column and comma-separated values that mark control cells), <code>layer</code> (counts
+layer; default <code>X</code>), <code>gene_symbol_column</code> (if var names are not HGNC symbols), <code>mode</code> (<code>pool</code> or
+<code>micro</code>), <code>max_profiles</code>. Returns the created profiles with QC metadata (gene coverage, cells used,
+raw library size). The app&#39;s temporary copy of the file is deleted immediately after processing.</p>
+<h2 id="errors">Errors<a class="anchor" href="#errors" aria-label="Link to Errors">#</a></h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>400</td>
+<td>invalid perturbation, unknown gene, readout gene not in the decoder, unknown control</td>
+</tr>
+<tr>
+<td>403</td>
+<td>the request did not come from this Mac, or file uploads are turned off</td>
+</tr>
+<tr>
+<td>404</td>
+<td>no such job, file or profile</td>
+</tr>
+<tr>
+<td>409</td>
+<td>job cannot be cancelled or resumed in its current state</td>
+</tr>
+<tr>
+<td>413</td>
+<td>upload too large (CSV limit 8 MiB)</td>
+</tr>
+<tr>
+<td>422</td>
+<td>request over the limits for <code>POST /v1/predict</code>, or schema validation failed</td>
+</tr>
+<tr>
+<td>429</td>
+<td>too many queued or running screens</td>
+</tr>
+<tr>
+<td>502</td>
+<td>the model server returned an error or is not running (message included)</td>
+</tr>
+</tbody></table>
+</div><h2 id="calling-the-model-directly">Calling the model directly<a class="anchor" href="#calling-the-model-directly" aria-label="Link to Calling the model directly">#</a></h2>
+<p>The app&#39;s model server is <code>mlx_lm.server</code>, an OpenAI-compatible endpoint at
+<code>http://127.0.0.1:18790/v1</code>. To build prompts and decode the output yourself, send
+<code>POST /v1/chat/completions</code> with exactly one user message containing the full prompt (from
+<code>POST /v1/prompt</code> or <code>cellgemma_kit</code>), and:</p>
+<div class="code-block"><div>json</div><pre tabindex="0"><code><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;default_model&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;temperature&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.7</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top_p&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.95</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;top_k&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">64</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;max_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8192</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;stop&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;&lt;turn|&gt;&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;seed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server returns one completion per request, so request replicates one at a time with
+different seeds. System prompts and multi-turn conversations are rejected by the chat
+template. Parse tokens starting with <code>+</code> or <code>-</code>, keep their order, and run the decoder
+(<code>cellgemma_kit.decoder</code>) to get expression values. <code>scripts/smoke_test.py</code> is a complete,
+short example. The toolkit&#39;s <code>mlx-server</code> backend does all of this for you.</p>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/api-reference.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="python-r-jupyter.html"><span class="label">Previous</span>Python, Jupyter, R &amp; CLI</a><a href="troubleshooting.html"><span class="label">Next</span>Troubleshooting</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#endpoints">Endpoints</a><a href="#objects">Objects</a><a href="#post-v1predict">POST /v1/predict</a><a href="#jobs">Jobs</a><a href="#control-profile-json">Control profile JSON</a><a href="#post-v1controlsh5ad-multipart">POST /v1/controls/h5ad (multipart)</a><a href="#errors">Errors</a><a href="#calling-the-model-directly">Calling the model directly</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>

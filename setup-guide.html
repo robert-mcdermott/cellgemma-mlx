@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup guide · CellGemma MLX</title>
+<meta name="description" content="Install CellGemma on Apple silicon, choose a model and run it offline.">
+<link rel="canonical" href="https://robert-mcdermott.github.io/cellgemma-mlx/setup-guide.html">
+<meta property="og:title" content="Setup guide · CellGemma MLX">
+<meta property="og:description" content="Install CellGemma on Apple silicon, choose a model and run it offline.">
+<meta property="og:url" content="https://robert-mcdermott.github.io/cellgemma-mlx/setup-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robert-mcdermott.github.io/cellgemma-mlx/assets/cell.png">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a>
+<nav aria-label="Main"><a href="./" >Overview</a><a href="guide.html" aria-current="true">Documentation</a><a href="tutorial.html" >Tutorial</a><a href="gallery.html" >Gallery</a></nav>
+<button id="find" hidden aria-label="Search documentation" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd>⌘ K</kbd></button>
+<a class="github" href="https://github.com/robert-mcdermott/cellgemma-mlx" aria-label="Project on GitHub"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+<details class="mobile"><summary aria-label="Site menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav class="links" aria-label="Site menu"><a href="./">Overview</a><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" aria-current="page">Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav></details>
+</div></header>
+<div class="wrap docs">
+  <nav class="links side" aria-label="Documentation"><p class="label">Start here</p><a href="guide.html" >Project overview</a><a href="setup-guide.html" aria-current="page">Setup guide</a><a href="tutorial.html" >Your first prediction</a><p class="label">Science</p><a href="background.html" >Model &amp; methods</a><a href="sources.html" >Sources</a><p class="label">Workflows</p><a href="web-app.html" >Web app</a><a href="python-r-jupyter.html" >Python, Jupyter, R &amp; CLI</a><p class="label">Reference</p><a href="api-reference.html" >HTTP API</a><a href="troubleshooting.html" >Troubleshooting</a><a href="gallery.html" >Image gallery</a></nav>
+  <main id="main"><p class="crumb"><a href="guide.html">Documentation</a> / Start here</p>
+  <h1>Setup guide</h1>
+  <details class="jump"><summary>On this page</summary><a href="#requirements-in-detail">Requirements in detail</a><a href="#step-by-step">Step by step</a><a href="#what-setup-does">What setup does</a><a href="#choosing-the-4-bit-or-8-bit-model">Choosing the 4-bit or 8-bit model</a><a href="#freeing-disk-space-afterwards">Freeing disk space afterwards</a><a href="#setting-up-by-hand">Setting up by hand</a><a href="#using-it-offline">Using it offline</a><a href="#updating-moving-and-removing">Updating, moving and removing</a></details>
+  <article><p>A step-by-step walk through setting up CellGemma on an Apple silicon Mac, written for people
+who do not use the terminal every day. If you are comfortable with it, the three commands in
+the <a href="guide.html#quick-start">README</a> are all you need.</p>
+<h2 id="requirements-in-detail">Requirements in detail<a class="anchor" href="#requirements-in-detail" aria-label="Link to Requirements in detail">#</a></h2>
+<h3 id="check-your-mac">Check your Mac<a class="anchor" href="#check-your-mac" aria-label="Link to Check your Mac">#</a></h3>
+<p>Choose <strong>Apple menu &gt; About This Mac</strong>.</p>
+<ul>
+<li><strong>Chip</strong> must say Apple M1, M2, M3, M4 or M5 (any variant: base, Pro, Max or Ultra). A Mac
+that says &quot;Processor: Intel&quot; cannot run this.</li>
+<li><strong>Memory</strong> is the unified memory shared by the processor, the graphics and your apps.</li>
+<li><strong>macOS</strong> must be version 14 (Sonoma) or newer.</li>
+</ul>
+<p>Setup runs the same checks for you before it installs anything, and stops with an
+explanation if something does not fit.</p>
+<h3 id="memory">Memory<a class="anchor" href="#memory" aria-label="Link to Memory">#</a></h3>
+<p>What matters is memory that is <strong>free</strong> while the model runs, because the model shares
+unified memory with macOS and your other apps.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th align="right">Memory in use</th>
+<th align="right">Free memory to aim for</th>
+<th>Mac to use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MLX 8-bit (default)</td>
+<td align="right">8.3 to 8.5 GB</td>
+<td align="right">about 11 GB</td>
+<td>16 GB or more</td>
+</tr>
+<tr>
+<td>MLX 4-bit</td>
+<td align="right">4.7 to 4.9 GB</td>
+<td align="right">about 7 GB</td>
+<td>8 GB</td>
+</tr>
+</tbody></table>
+</div><p>The memory figures are from a community benchmark on an M5 (<a href="sources.html">sources</a>, item 7).
+On the M4 with 32 GB used to test this project, MLX reported a peak of 8.49 GiB for the
+8-bit model. That figure covers MLX&#39;s own allocations, not the rest of the process.</p>
+<p>On a 16 GB Mac, close large apps (browsers with many tabs, Docker, virtual machines) before
+starting, begin with a Quick prediction, and watch <strong>Memory Pressure</strong> in Activity Monitor.
+Green or yellow is fine. Red means the Mac is swapping and predictions will be very slow.</p>
+<p>Running the web app and loading the model in a notebook at the same time needs twice the
+memory. The toolkit&#39;s default <code>auto</code> backend avoids this by using the app&#39;s copy of the model
+when the app is running.</p>
+<h3 id="disk">Disk<a class="anchor" href="#disk" aria-label="Link to Disk">#</a></h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th align="right">Size</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python environment</td>
+<td align="right">0.8 GB</td>
+<td><code>.venv/</code></td>
+</tr>
+<tr>
+<td>Model download: full-precision weights</td>
+<td align="right">15.5 GB</td>
+<td><code>models/cellgemma-e4b/</code></td>
+</tr>
+<tr>
+<td>Model download: helper files (decoders, example cells, gene sentences)</td>
+<td align="right">0.14 GB</td>
+<td><code>models/cellgemma-e4b/</code></td>
+</tr>
+<tr>
+<td>MLX 8-bit model (or 4-bit: 4.4 GB)</td>
+<td align="right">8.2 GB</td>
+<td><code>models/cellgemma-mlx-8bit/</code></td>
+</tr>
+<tr>
+<td><strong>Total after setup</strong></td>
+<td align="right"><strong>about 24.6 GB</strong> (20.8 GB with 4-bit)</td>
+<td></td>
+</tr>
+<tr>
+<td>After <a href="#freeing-disk-space-afterwards">removing the full-precision weights</a></td>
+<td align="right">about 9.2 GB (5.4 GB with 4-bit)</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Setup asks for 27 GB free (23 GB with the 4-bit model) so that there is room to spare. It
+checks before it starts and refuses to begin if there is not enough. Your screens and control
+profiles go in <code>data/</code> and are small unless you run large screens with saved vectors.</p>
+<h3 id="speed">Speed<a class="anchor" href="#speed" aria-label="Link to Speed">#</a></h3>
+<p>Generation runs one sample at a time. Speed depends on the chip&#39;s memory bandwidth, so
+Pro, Max and Ultra chips are faster than base chips and newer generations faster than older.</p>
+<p>Measured for this project on an M4 MacBook Pro (base M4, 32 GB, macOS 27.2, mlx-lm 0.32.2,
+8-bit model), timed end to end including reading the roughly 4,100-token prompt:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Output per sample</th>
+<th align="right">About how many genes</th>
+<th align="right">Time per sample</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>256 tokens (Quick mode)</td>
+<td align="right">128</td>
+<td align="right">about 25 s</td>
+</tr>
+<tr>
+<td>512 tokens</td>
+<td align="right">256</td>
+<td align="right">about 40 s</td>
+</tr>
+<tr>
+<td>1,024 tokens</td>
+<td align="right">512</td>
+<td align="right">about 75 s</td>
+</tr>
+<tr>
+<td>8,192 tokens (full length, as in Google&#39;s evaluation)</td>
+<td align="right">4,096</td>
+<td align="right">about 9 to 10 minutes, estimated from the rate above</td>
+</tr>
+</tbody></table>
+</div><p>A community benchmark on an M5 measured about 19 tokens per second of generation with the
+8-bit model and about 32 with the 4-bit model.</p>
+<p><strong>Not measured here:</strong> M1, M2 and M3 Macs, 8 GB and 16 GB Macs, and macOS 14 to 26. They
+are expected to work because MLX supports all Apple silicon, and older or base chips will
+be slower than the table. If you try one, notebook 02 measures your Mac in about two minutes.</p>
+<p>Planning a run: time is roughly <em>perturbations × replicates × time per sample</em>. A 14-drug
+panel with 3 replicates at 512 tokens is 42 samples, about half an hour on the M4 above.</p>
+<h3 id="network">Network<a class="anchor" href="#network" aria-label="Link to Network">#</a></h3>
+<p>Only setup uses the internet: about 1 GB of Python packages, then the 15.6 GB model from
+Hugging Face. The model is not gated, so you do not need a Hugging Face account. At 30 MB/s
+the download takes about 9 minutes; on a slow connection it can take hours, and it resumes
+if interrupted. After setup the app runs without a network connection.</p>
+<h2 id="step-by-step">Step by step<a class="anchor" href="#step-by-step" aria-label="Link to Step by step">#</a></h2>
+<h3 id="1-open-terminal">1. Open Terminal<a class="anchor" href="#1-open-terminal" aria-label="Link to 1. Open Terminal">#</a></h3>
+<p>Press <strong>Command-Space</strong>, type <code>Terminal</code> and press <strong>Return</strong>. A window with a text prompt
+opens. You type a command and press Return to run it. You can copy the commands from this
+page and paste them with Command-V.</p>
+<h3 id="2-get-the-code">2. Get the code<a class="anchor" href="#2-get-the-code" aria-label="Link to 2. Get the code">#</a></h3>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>git <span class="hljs-built_in">clone</span> https://github.com/robert-mcdermott/cellgemma-mlx.git</code></pre></div>
+<p>The first time you use <code>git</code>, macOS may show a dialog offering to install the <strong>command line
+developer tools</strong>. Choose <strong>Install</strong>, wait a few minutes until it finishes, then run the
+command again.</p>
+<p>This creates a folder named <code>cellgemma-mlx</code> in the folder Terminal starts in, which is your
+home folder. Move into it:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code><span class="hljs-built_in">cd</span> cellgemma-mlx</code></pre></div>
+<p>Every command in this guide is run from inside that folder. If you open a new Terminal
+window later, run <code>cd ~/cellgemma-mlx</code> first.</p>
+<h3 id="3-run-setup">3. Run setup<a class="anchor" href="#3-run-setup" aria-label="Link to 3. Run setup">#</a></h3>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./setup.sh</code></pre></div>
+<p>What you will see, in order:</p>
+<ol>
+<li><strong>If uv is not installed</strong>, an offer to install it. <a href="https://docs.astral.sh/uv/">uv</a> is a
+widely used tool that installs Python and Python packages. It goes into your home folder
+and does not need an administrator password. Type <code>y</code> and press Return.</li>
+<li><strong>A check of your Mac</strong>: chip, macOS version, memory and free disk space.</li>
+<li><strong>A list of what setup will do</strong> and how much disk each step needs, then
+<code>Proceed? [y/N]</code>. Nothing is installed or downloaded until you type <code>y</code> and press Return.
+Pressing Return alone cancels.</li>
+<li><strong>Progress</strong> for the package install, the download and the conversion.</li>
+<li><code>Setup complete. Start the app with ./start.sh</code></li>
+</ol>
+<p>If the download is interrupted (closed lid, lost Wi-Fi), run <code>./setup.sh</code> again. It continues
+with what is still missing.</p>
+<h3 id="4-start-the-app">4. Start the app<a class="anchor" href="#4-start-the-app" aria-label="Link to 4. Start the app">#</a></h3>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./start.sh</code></pre></div>
+<p>After a few seconds your browser opens the app at
+<a href="http://127.0.0.1:18792">http://127.0.0.1:18792</a>. That address only exists on your Mac. The
+Terminal window can be closed; the app keeps running in the background.</p>
+<h3 id="5-try-it">5. Try it<a class="anchor" href="#5-try-it" aria-label="Link to 5. Try it">#</a></h3>
+<p>On the <strong>Predict</strong> tab the form is prefilled with Google&#39;s reference example. Select <strong>Run
+prediction</strong> and wait about half a minute. You should see a chart of genes predicted to go
+up (red) and down (blue) and a table below it.</p>
+<p>To confirm that the model itself is answering correctly, you can run the self-test. It sends
+the reference example and checks the prompt length and the output format:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python scripts/smoke_test.py</code></pre></div>
+<h3 id="6-stop-the-app-when-you-are-done">6. Stop the app when you are done<a class="anchor" href="#6-stop-the-app-when-you-are-done" aria-label="Link to 6. Stop the app when you are done">#</a></h3>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./stop.sh</code></pre></div>
+<p>This releases the memory the model was using. Closing the browser tab alone does not.</p>
+<h2 id="what-setup-does">What setup does<a class="anchor" href="#what-setup-does" aria-label="Link to What setup does">#</a></h2>
+<p><code>./setup.sh</code> only does what is missing, so it is safe to run again at any time.</p>
+<ol>
+<li><strong>Installs the environment</strong> into <code>.venv/</code> in this folder: Python 3.12, MLX, the web app,
+JupyterLab and the scientific packages. A new environment uses the
+<a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/requirements/macos-arm64-py312.txt">package versions this project was tested with</a>.
+Nothing is installed system-wide apart from uv itself.</li>
+<li><strong>Downloads the model</strong> <code>google/cellgemma-e4b</code> from Hugging Face into
+<code>models/cellgemma-e4b/</code>, at a fixed revision
+(<code>6212145e0131d3744171739ea5232afc6aaa7c76</code>) so that everyone using this project gets the
+same weights. The revision is recorded in <code>models/cellgemma-e4b/.cellgemma_revision</code> and
+in the provenance record of every result.</li>
+<li><strong>Converts the model to MLX</strong> on your Mac into <code>models/cellgemma-mlx-8bit/</code> (or <code>-4bit</code>),
+using <code>mlx_lm.convert</code> with affine quantization and a group size of 64. Converting the
+official weights yourself takes under a minute and keeps a clear line back to Google&#39;s
+release, which is why this project does not download a ready-made MLX conversion.</li>
+</ol>
+<h2 id="choosing-the-4-bit-or-8-bit-model">Choosing the 4-bit or 8-bit model<a class="anchor" href="#choosing-the-4-bit-or-8-bit-model" aria-label="Link to Choosing the 4-bit or 8-bit model">#</a></h2>
+<p>Setup chooses <strong>8-bit</strong> on Macs with 16 GB or more and <strong>4-bit</strong> on Macs with less. To choose
+yourself:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./setup.sh --bits 4</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./setup.sh --bits 8</code></pre></div>
+<p>The community benchmark that this project&#39;s guidance is based on compared both against the
+full-precision model on a GPU, on one public example:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Agreement with full precision on that example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8-bit</td>
+<td>the same 64 top genes in each direction, rank correlation 0.996 to 0.998</td>
+</tr>
+<tr>
+<td>4-bit</td>
+<td>the top up-regulated genes drift: 3 of the top 10 shared</td>
+</tr>
+</tbody></table>
+</div><p>One example does not establish how either behaves on other inputs. Use 8-bit when your Mac
+has the memory, treat 4-bit results as a first look, and always say which one you used when
+you report results.</p>
+<p>If both conversions exist, the app uses the 8-bit one. To use the 4-bit one, start with
+<code>./start.sh --bits 4</code>.</p>
+<h2 id="freeing-disk-space-afterwards">Freeing disk space afterwards<a class="anchor" href="#freeing-disk-space-afterwards" aria-label="Link to Freeing disk space afterwards">#</a></h2>
+<p>The app needs the converted MLX model and the small helper files. It no longer needs the
+15.5 GB of full-precision weights once the conversion is done. To delete them:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/python scripts/cellgemma_app.py slim</code></pre></div>
+<p>It lists the files, asks for confirmation and keeps everything the app uses. The only cost:
+converting to a different precision later means downloading the weights again, which setup
+does for you.</p>
+<h2 id="setting-up-by-hand">Setting up by hand<a class="anchor" href="#setting-up-by-hand" aria-label="Link to Setting up by hand">#</a></h2>
+<p>If you prefer to run each step yourself, these are the commands that setup runs.</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>uv venv --python 3.12 .venv</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>uv pip install --python .venv/bin/python -c requirements/macos-arm64-py312.txt -e .</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>HF_HUB_DISABLE_XET=1 .venv/bin/python scripts/download_model.py --local-dir models/cellgemma-e4b</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>.venv/bin/mlx_lm.convert --hf-path models/cellgemma-e4b --mlx-path models/cellgemma-mlx-8bit -q --q-bits 8 --q-group-size 64 --q-mode affine --dtype bfloat16</code></pre></div>
+<p><code>HF_HUB_DISABLE_XET=1</code> avoids a transfer path that has been slow on macOS for very large
+files. Use <code>--q-bits 4</code> and <code>models/cellgemma-mlx-4bit</code> for the 4-bit model.</p>
+<p>To keep the models somewhere else, for example on an external drive, set these before
+running setup and whenever you start the app, or add them to your <code>~/.zshrc</code>:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code><span class="hljs-built_in">export</span> CELLGEMMA_MODEL_DIR=/Volumes/Data/models/cellgemma-e4b</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code><span class="hljs-built_in">export</span> CELLGEMMA_MLX_MODEL=/Volumes/Data/models/cellgemma-mlx-8bit</code></pre></div>
+<p>Setup also recognizes existing copies in <code>~/models/</code>.</p>
+<h2 id="using-it-offline">Using it offline<a class="anchor" href="#using-it-offline" aria-label="Link to Using it offline">#</a></h2>
+<p>After setup, nothing needs the network. The app starts its servers with Hugging Face access
+switched off. Two optional features do contact outside services, and only when you use them:
+<code>cellgemma smiles &lt;drug name&gt;</code> looks up a structure in PubChem, and the Enrichr cell in
+notebook 03 is off unless you turn it on.</p>
+<h2 id="updating-moving-and-removing">Updating, moving and removing<a class="anchor" href="#updating-moving-and-removing" aria-label="Link to Updating, moving and removing">#</a></h2>
+<p><strong>Updating.</strong> Save any results you want, then:</p>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./stop.sh</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>git pull</code></pre></div>
+<div class="code-block"><div>bash</div><pre tabindex="0"><code>./setup.sh</code></pre></div>
+<p><strong>Moving the folder.</strong> The Python environment remembers where it was created. After moving
+or renaming the folder, delete <code>.venv</code> and run <code>./setup.sh</code> again. The models are not
+downloaded again.</p>
+<p><strong>Removing.</strong> Run <code>./stop.sh</code>, then delete the folder. That removes the environment, the
+models and your results in <code>data/</code>. uv itself lives in <code>~/.local/bin</code>; its documentation
+describes how to uninstall it if you no longer want it.</p>
+</article>
+  <a class="source" href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/7f6e21318a8b91eba2486a2653c92df1ea075b02/docs/setup-guide.md">View Markdown on GitHub</a>
+  <nav class="adjacent" aria-label="Adjacent pages"><a href="guide.html"><span class="label">Previous</span>Project overview</a><a href="tutorial.html"><span class="label">Next</span>Your first prediction</a></nav>
+  </main>
+  <nav class="toc side" aria-label="On this page"><p class="label">On this page</p><a href="#requirements-in-detail">Requirements in detail</a><a href="#step-by-step">Step by step</a><a href="#what-setup-does">What setup does</a><a href="#choosing-the-4-bit-or-8-bit-model">Choosing the 4-bit or 8-bit model</a><a href="#freeing-disk-space-afterwards">Freeing disk space afterwards</a><a href="#setting-up-by-hand">Setting up by hand</a><a href="#using-it-offline">Using it offline</a><a href="#updating-moving-and-removing">Updating, moving and removing</a></nav></div>
+<footer><div class="wrap"><div><a class="brand" href="./"><img width="36" height="36" alt="" src="assets/mark.svg">CellGemma <span>MLX</span></a><p>Independent MLX project for Google DeepMind’s CellGemma.<br>Research use only. Predictions require laboratory validation.</p></div>
+<div><a href="sources.html">Sources</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx">GitHub</a><a href="https://github.com/robert-mcdermott/cellgemma-mlx/blob/main/LICENSE">Apache 2.0</a>
+<p>Documentation from <a href="https://github.com/robert-mcdermott/cellgemma-mlx/tree/7f6e21318a8b91eba2486a2653c92df1ea075b02"><code>7f6e213</code></a></p></div></div></footer>
+<dialog id="search" aria-label="Search documentation">
+<div class="dialog-head"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search the guides and reference…" autocomplete="off"><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<p id="count" role="status"></p><ul id="results"></ul></dialog>
+<dialog id="viewer" aria-label="Image viewer"><div class="dialog-head"><span></span><a target="_blank" rel="noopener">Full resolution</a><button class="close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="photo"></div></dialog>
+</body></html>
