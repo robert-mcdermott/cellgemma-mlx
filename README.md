@@ -31,13 +31,18 @@ cloud service is involved.
 ## What CellGemma is
 
 CellGemma is an open-weights model that Google DeepMind released on 1 December 2026. It is
-built on the Gemma 4 E4B language model, but it is **not a chatbot**. It reads a tightly
-formatted prompt describing an unperturbed **control cell** and a **perturbation**, and
-answers in two stages:
+built on the Gemma 4 E4B language model.
 
-1. The language model writes a ranked list of genes it expects to go up (`+GENE`) or down (`-GENE`).
-2. A small dataset-specific **decoder** turns that list into a predicted expression value
-   and log-fold change for about 20,000 genes.
+**CellGemma isn’t a chatbot.** Even if you can load the weights in Ollama or LM Studio,
+typing a question won’t give you a gene expression prediction. This project handles two
+steps a standard chat interface skips.
+
+1. **Build the prompt.** CellGemma expects gene rankings from a **control cell**’s
+   normalized expression data and a description of the **perturbation**, all in the
+   exact format used during training. One reference prompt is about 4,100 tokens long.
+2. **Decode the reply.** CellGemma returns a ranked list of genes it expects to go up
+   (`+GENE`) or down (`-GENE`). A separate, dataset-specific **decoder** turns that list
+   into predicted expression values and log-fold changes for about 20,000 genes.
 
 ![How a prediction is made: a perturbation and a control cell become a fixed prompt, the CellGemma language model writes a ranked gene list, and a decoder turns it into log-fold changes](docs/images/how-it-works.png)
 
